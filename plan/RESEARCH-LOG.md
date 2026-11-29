@@ -4,6 +4,14 @@ One growing file for this repo's research and decisions, newest entry on top. Ap
 entry instead of creating a new document per session. Each entry: Trigger (the prompt that
 started it), Did (what was touched), Found / decided (pointing to where the durable record lives).
 
+## 2026-11-29 — Public release on GitHub
+
+**Trigger:** "push it to github as public repo" · "please make sure you make push and also update everything that needed for such open source repos release, changelong etc like things and secuirty is main things"
+
+**Did:** Added CHANGELOG, CODE_OF_CONDUCT, SECURITY (fingerprint, supported versions, scope), RELEASING, issue/PR templates, Dependabot, CodeQL; pinned actions to SHAs. Created an offline release key. Rewrote the unpushed commit to the noreply email (owner's GitHub email is hidden). Created the public repo, enabled every free security setting, published v0.2.0, re-downloaded and verified it.
+
+**Found / decided:** Signing stays offline (never in CI) so a GitHub compromise can't ship a malicious update. Actions are blocked by an account billing lock, not by the code; details and follow-ups in docs/06.
+
 ## 2026-11-28 — GrapheneOS research and "cover every security thing" pass
 
 **Trigger:** "i need proper functionlity for everything please update everything proper / i need please cover everything completely i want this app cover every secuirty things / please this should be work like graphine os if you study those os please research on the graghene os" · "but please make sure the app should be memory and ram and cpu optimze in every directions"

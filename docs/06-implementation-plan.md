@@ -55,6 +55,13 @@ Measured (emulator, release, Shield on, ~270k domains, encrypted DNS): backgroun
 
 Test APK: `Ghostwall-0.2.0-test.apk` (2.2 MB, release build signed with the local debug key, installs over 0.1.0) on the owner's Desktop, 2026-11-29.
 
+## Done (2026-11-29): public release
+
+- Public repo https://github.com/alaudinbarki/ghostwall (branch `main`, commits authored with the GitHub noreply address). Release v0.2.0 with `Ghostwall-0.2.0.apk` + `SHA256SUMS`; download re-verified (checksum OK, signer `9ef41c70…0f8cf131`).
+- Release key: RSA 4096, `~/.config/ghostwall/ghostwall-release.jks` on the maintainer's Mac only; password in macOS Keychain `ghostwall-release-keystore`; `keystore.properties` git-ignored. Not in GitHub or CI. Must be backed up (see RELEASING.md).
+- Repo security: private vulnerability reporting, Dependabot alerts + security fixes, secret scanning + push protection, read-only workflow token, `main` protected from force-push/deletion, actions pinned to commit SHAs, CodeQL (security-extended) weekly.
+- Blocked: GitHub Actions don't run because the owner's GitHub account is locked for a billing issue ("The job was not started because your account is locked due to a billing issue", 2026-11-29). CI/CodeQL badges show failure until that is fixed; 8 Dependabot PRs (incl. AGP 9, Kotlin 2.4, Material 1.14, actions v6/v7) wait for CI and must not be merged untested.
+
 ## Not yet verified
 
 - Real hardware: battery cost of Shield over a day, CPU frequency readout, usage-access lists, hardware attestation on a real Pixel/GrapheneOS phone (emulators have no Google-signed attestation).
