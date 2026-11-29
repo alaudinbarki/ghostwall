@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ghostwall palette: phosphor on graphite. Green means "fine", amber "look at this", red "act now". -->
+<resources>
+    <color name="gw_bg">#0A0E0B</color>
+    <color name="gw_surface_lowest">#070A08</color>
+    <color name="gw_surface_low">#0F1511</color>
+    <color name="gw_surface">#131A15</color>
+    <color name="gw_surface_high">#18211B</color>
+    <color name="gw_surface_highest">#1E2821</color>
+    <color name="gw_text">#D8E4DA</color>
+    <color name="gw_text_muted">#93A598</color>
+    <color name="gw_outline">#3A4A3E</color>
+    <color name="gw_outline_variant">#243027</color>
+
+    <color name="gw_green">#7EE787</color>
+    <color name="gw_on_green">#03240E</color>
+    <color name="gw_green_container">#123A1E</color>
+    <color name="gw_on_green_container">#A8F5B1</color>
+
+    <color name="gw_amber">#F2C14E</color>
+    <color name="gw_on_amber">#2E2200</color>
+    <color name="gw_amber_container">#3B2E0C</color>
+    <color name="gw_on_amber_container">#FFE08A</color>
+
+    <color name="gw_red">#FF7B72</color>
+    <color name="gw_on_red">#3D0B08</color>
+    <color name="gw_red_container">#4A1512</color>
+    <color name="gw_on_red_container">#FFB4AB</color>
+
+    <color name="gw_launcher_bg">#0A0E0B</color>
+</resources>

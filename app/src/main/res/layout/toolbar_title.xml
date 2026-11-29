@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:importantForAccessibility="no">
+    <TextView android:id="@+id/title_prompt" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="~/" android:textAppearance="?attr/textAppearanceTitleLarge" android:textColor="?attr/colorOnSurfaceVariant" />
+    <TextView android:id="@+id/title_text" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="ghostwall" android:textAppearance="?attr/textAppearanceTitleLarge" android:textColor="?attr/colorOnSurface" />
+    <View android:id="@+id/title_cursor" android:layout_width="11dp" android:layout_height="20dp"
+        android:layout_marginStart="3dp" android:layout_gravity="center_vertical" android:background="?attr/colorPrimary" />
+</LinearLayout>

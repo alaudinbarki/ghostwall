@@ -1,0 +1,42 @@
+name: Bug report
+description: Something doesn't work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. **Security problems go to private reporting, not here** (see SECURITY.md).
+        Please don't paste anything private: no app lists, domains you visited, or screenshots with personal data.
+  - type: input
+    id: version
+    attributes:
+      label: Ghostwall version
+      description: Settings → Apps → Ghostwall → version
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone and Android version
+      placeholder: "Pixel 8, Android 16 (GrapheneOS)"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Status / device checks, Apps / scan / access, Shield / blocking / encrypted DNS, Monitor / background watch, Unlock watch, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Turn on Shield\n2. ..."

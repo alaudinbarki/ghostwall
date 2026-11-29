@@ -1,0 +1,39 @@
+# Changelog
+
+All notable changes to Ghostwall. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.2.0] - 2026-11-29
+
+First public release.
+
+### Added
+- **Hardware attestation** (like GrapheneOS's Auditor): asks the phone's TEE/StrongBox for a signed record of verified boot state, bootloader lock, boot key and patch level, verified against Google's attestation root keys. Flags a system that reports a different patch level than the hardware.
+- **Per-app internet block** and **"apps online"** view: which app looked up which domain (memory only), with Block/Allow per app.
+- **Encrypted DNS**: DNS-over-TLS to Quad9 or Cloudflare, DNS-over-HTTPS fallback, never plain text; warning with one-tap fixes when a network blocks it.
+- **Blocklists**: HaGeZi Threat Intelligence Feeds (malware, phishing, scams) and HaGeZi DoH/VPN/proxy bypass list, next to StevenBlack and your own lists. Lists you turn on refresh weekly on Wi-Fi.
+- **Access audit**: which apps hold camera, microphone, location, contacts, SMS, files and more; apps unused for 45 days that still hold sensitive access.
+- **Hardening checks**: Android 16 Advanced Protection, restart reminder after 72 h, NFC on, open Wi-Fi, Wi-Fi/Bluetooth always-scanning, long screen timeout.
+- **Background watch**: every 15 minutes, alerts on background uploads, long background services, screen-off battery drain and memory pressure; with Shield on, alerts when the camera or microphone turns on with the screen off.
+- Shield and background watch come back after a reboot or app update.
+- UI text in `strings.xml`, ready for translations.
+
+### Changed
+- Unlock watch works before the first unlock after a reboot (Direct Boot aware).
+- Scanner reads the real "draw over apps" and "install apps" state instead of what the app asked for.
+- CPU: live screens update text in place, the RAM chart is cached on the GPU and sampled every 2 s, the device audit is cached for 2 minutes. Measured on an emulator: 0% CPU in the background with ~270,000 blocked domains, ~48 MB total memory.
+
+### Fixed
+- Blocking one app's internet could leak cached answers to it, or block the same domain for other apps (Android's shared DNS cache).
+- Quad9 encrypted DNS failed over HTTP/1.1 (Quad9's DoH needs HTTP/2); switched to DNS-over-TLS.
+- Possible freeze right after boot (a system call ran on the main thread).
+- Opening the Shield tab could show the VPN consent dialog by itself.
+- Adblock cosmetic rules (`site.com##.ad`) in imported lists no longer block `site.com`.
+
+## [0.1.0] - 2026-11-26
+
+First build (not published): DNS ad/tracker blocker, app risk scanner, device audit, unlock watch, system monitor.
+
+[Unreleased]: https://github.com/alaudinbarki/ghostwall/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/alaudinbarki/ghostwall/releases/tag/v0.2.0

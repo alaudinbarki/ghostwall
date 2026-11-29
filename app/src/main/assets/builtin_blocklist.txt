@@ -1,0 +1,87 @@
+# Ghostwall built-in list. Each entry also blocks its subdomains.
+# Only advertising, analytics and attribution networks. Never login, CDN or API hosts.
+# Add an entry: open a pull request with a public source showing the domain only serves ads/tracking.
+# Google ads and analytics
+doubleclick.net
+googlesyndication.com
+googleadservices.com
+googletagservices.com
+google-analytics.com
+googletagmanager.com
+adservice.google.com
+app-measurement.com
+# Ad exchanges and SSPs
+adnxs.com
+adsrvr.org
+criteo.com
+criteo.net
+rubiconproject.com
+pubmatic.com
+openx.net
+casalemedia.com
+indexww.com
+smartadserver.com
+adform.net
+bidswitch.net
+mathtag.com
+yieldmo.com
+sharethrough.com
+33across.com
+lijit.com
+sovrn.com
+gumgum.com
+spotxchange.com
+springserve.com
+teads.tv
+media.net
+zedo.com
+amazon-adsystem.com
+advertising.com
+# Native ad and content recommendation networks
+taboola.com
+outbrain.com
+revcontent.com
+mgid.com
+zemanta.com
+# Pop-under and aggressive ad networks
+popads.net
+propellerads.com
+exoclick.com
+adcash.com
+# Measurement and data brokers
+scorecardresearch.com
+quantserve.com
+moatads.com
+adsafeprotected.com
+doubleverify.com
+demdex.net
+everesttech.net
+krxd.net
+bluekai.com
+# Mobile ad SDKs
+applovin.com
+applvn.com
+unityads.unity3d.com
+vungle.com
+chartboost.com
+inmobi.com
+adcolony.com
+tapjoy.com
+fyber.com
+startappservice.com
+supersonicads.com
+an.facebook.com
+# Mobile analytics and attribution
+appsflyer.com
+mixpanel.com
+crashlytics.com
+hotjar.com
+# Social and platform ad endpoints
+ads-twitter.com
+ads.linkedin.com
+analytics.tiktok.com
+ads.tiktok.com
+# Phone maker ad and tracking endpoints
+samsungads.com
+tracking.miui.com
+api.ad.xiaomi.com

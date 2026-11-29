@@ -1,0 +1,19 @@
+name: Feature or check idea
+description: A new security check, risk rule, list or feature
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ghostwall's rules are in the README: no accounts, analytics, telemetry or third-party SDKs, and it must stay light on memory and battery. Ideas that need any of those can't be accepted.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What threat or problem should this catch?
+      description: Link a public source (malware write-up, CVE, research) if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How could an app detect or fix it without root?

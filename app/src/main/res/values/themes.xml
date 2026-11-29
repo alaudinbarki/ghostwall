@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Ghostwall" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/gw_green</item>
+        <item name="colorOnPrimary">@color/gw_on_green</item>
+        <item name="colorPrimaryContainer">@color/gw_green_container</item>
+        <item name="colorOnPrimaryContainer">@color/gw_on_green_container</item>
+        <item name="colorSecondary">@color/gw_text_muted</item>
+        <item name="colorOnSecondary">@color/gw_bg</item>
+        <item name="colorSecondaryContainer">@color/gw_green_container</item>
+        <item name="colorOnSecondaryContainer">@color/gw_on_green_container</item>
+        <item name="colorTertiary">@color/gw_amber</item>
+        <item name="colorOnTertiary">@color/gw_on_amber</item>
+        <item name="colorTertiaryContainer">@color/gw_amber_container</item>
+        <item name="colorOnTertiaryContainer">@color/gw_on_amber_container</item>
+        <item name="colorError">@color/gw_red</item>
+        <item name="colorOnError">@color/gw_on_red</item>
+        <item name="colorErrorContainer">@color/gw_red_container</item>
+        <item name="colorOnErrorContainer">@color/gw_on_red_container</item>
+        <item name="android:colorBackground">@color/gw_bg</item>
+        <item name="colorOnBackground">@color/gw_text</item>
+        <item name="colorSurface">@color/gw_bg</item>
+        <item name="colorOnSurface">@color/gw_text</item>
+        <item name="colorSurfaceVariant">@color/gw_surface_high</item>
+        <item name="colorOnSurfaceVariant">@color/gw_text_muted</item>
+        <item name="colorSurfaceContainerLowest">@color/gw_surface_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/gw_surface_low</item>
+        <item name="colorSurfaceContainer">@color/gw_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/gw_surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/gw_surface_highest</item>
+        <item name="colorOutline">@color/gw_outline</item>
+        <item name="colorOutlineVariant">@color/gw_outline_variant</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorHighlight">#557EE787</item>
+
+        <!-- Type: JetBrains Mono for headings, labels and every number; Roboto for prose. -->
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Gw.Headline</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Gw.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Gw.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Gw.TitleSmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Gw.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Gw.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Gw.LabelSmall</item>
+        <item name="gwTonalButtonStyle">@style/Widget.Material3.Button.TonalButton</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Gw.BottomSheet</item>
+    </style>
+
+    <style name="ThemeOverlay.Gw.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="TextAppearance.Gw.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/mono</item><item name="android:fontFamily">@font/mono</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+    <style name="TextAppearance.Gw.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/mono</item><item name="android:fontFamily">@font/mono</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+    <style name="TextAppearance.Gw.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/mono</item><item name="android:fontFamily">@font/mono</item>
+    </style>
+    <style name="TextAppearance.Gw.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/mono</item><item name="android:fontFamily">@font/mono</item>
+    </style>
+    <style name="TextAppearance.Gw.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/mono</item><item name="android:fontFamily">@font/mono</item>
+    </style>
+    <style name="TextAppearance.Gw.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/mono</item><item name="android:fontFamily">@font/mono</item>
+    </style>
+    <style name="TextAppearance.Gw.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/mono</item><item name="android:fontFamily">@font/mono</item>
+    </style>
+    <!-- Data values (numbers, domains, package names). -->
+    <style name="TextAppearance.Gw.Data" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/mono</item><item name="android:fontFamily">@font/mono</item>
+        <item name="android:fontFeatureSettings">"tnum"</item>
+    </style>
+    <style name="TextAppearance.Gw.DataSmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/mono</item><item name="android:fontFamily">@font/mono</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="GwSection">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">28dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleSmall</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+    <style name="GwProse">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+</resources>
