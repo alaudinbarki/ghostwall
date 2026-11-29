@@ -66,6 +66,13 @@ Device admin with only `<watch-login/>`, marked `directBootAware`. `onPasswordFa
 - Live (inside the Shield service, `LiveWatch`): `CameraManager.AvailabilityCallback` and `AudioManager.AudioRecordingCallback`, alert when camera/mic start with the screen off (calls excluded via `AudioManager.mode`); memory read every 60 s.
 - `BootReceiver` (BOOT_COMPLETED, MY_PACKAGE_REPLACED): re-arms the job and restarts Shield if the user had it on and VPN consent still holds.
 
+## Vault (2026-11-29) — `core/VaultCrypto.kt`, `vault/Vault.kt`, `ui/VaultScreen.kt`
+
+- Master key: random 256-bit; stored as AES-GCM(PBKDF2-HMAC-SHA256(passphrase, 32-byte salt, 600,000 rounds)) and that record again AES-GCM under an AndroidKeyStore key (StrongBox when available, `setUnlockedDeviceRequired(true)`). Requires a secure lock screen (the key can't be created without one).
+- Files: per-file key = HKDF-SHA256(master, random salt); AES-256-GCM STREAM in 64 KB chunks, nonce = 7-byte random prefix + 32-bit chunk index + last-chunk flag, header as AAD. Detects bit flips, truncation, reordering. Index (names, sizes, MIME) encrypted the same way. Unit tests incl. RFC 5869 HKDF vector.
+- Lockout: after 3 wrong passphrases, 5 s doubling to 1 h (`VaultCrypto.lockoutSeconds`), stored in prefs.
+- UI hardening: FLAG_SECURE while visible; locks on leaving the tab or app (except a file-picker trip it started); passphrase fields use IME_FLAG_NO_PERSONALIZED_LEARNING, no autofill, and a custom accessibility delegate that reports only dots (verified: uiautomator saw "•••…" after the fix, plain text before); `filterTouchesWhenObscured` on the vault root.
+
 ## Security and privacy controls
 
 `allowBackup=false`, data-extraction rules exclude everything, network security config = HTTPS only + system CAs only, no exported components except the launcher activity, the VPN service (guarded by `BIND_VPN_SERVICE`) and the admin receiver (guarded by `BIND_DEVICE_ADMIN`). Runtime receiver for package installs is `RECEIVER_NOT_EXPORTED`.

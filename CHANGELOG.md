@@ -4,7 +4,10 @@ All notable changes to Ghostwall. Format: [Keep a Changelog](https://keepachange
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-29
+
 ### Added
+- **Encrypted vault** (new Vault tab) for files, photos and notes: AES-256-GCM in 64 KB chunks with per-file keys (HKDF) and tamper/truncation detection; the master key needs both the passphrase (PBKDF2-HMAC-SHA256, 600,000 rounds) and a key in the phone's security chip that only works while the phone is unlocked. Wrong guesses are slowed down (up to 1 hour). Screenshots are blocked, the keyboard is asked not to learn the passphrase, accessibility services see only dots, taps are ignored while another app draws on top, and the vault locks when you leave it. File names and the list are encrypted too. Requires a screen lock.
 - **Hardened mode** (device owner, any Android phone): USB data off, block 2G, block installs from unknown sources, Shield always-on with lockdown, automatic reboot after hours locked, protection against removal. Everything is undone when you leave.
 - **Known stalkerware detection** by package name and signing certificate (Echap's indicators, CC BY 4.0), and their command-and-control servers are always blocked.
 - Encrypted DNS falls back to the other trusted resolver when the chosen one is blocked (never plain text); the Shield tab shows which resolver is in use.
@@ -45,5 +48,6 @@ First public release.
 
 First build (not published): DNS ad/tracker blocker, app risk scanner, device audit, unlock watch, system monitor.
 
-[Unreleased]: https://github.com/alaudinbarki/ghostwall/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/alaudinbarki/ghostwall/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/alaudinbarki/ghostwall/releases/tag/v0.3.0
 [0.2.0]: https://github.com/alaudinbarki/ghostwall/releases/tag/v0.2.0

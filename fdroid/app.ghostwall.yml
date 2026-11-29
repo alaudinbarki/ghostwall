@@ -27,9 +27,16 @@ Builds:
     gradle:
       - yes
 
+  - versionName: 0.3.0
+    versionCode: 3
+    commit: v0.3.0
+    subdir: app
+    gradle:
+      - yes
+
 AllowedAPKSigningKeys: 9ef41c701c6ef16487eb02a971d2834241b5a6e84d451996008c446c0f8cf131
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.2.0
-CurrentVersionCode: 2
+CurrentVersion: 0.3.0
+CurrentVersionCode: 3

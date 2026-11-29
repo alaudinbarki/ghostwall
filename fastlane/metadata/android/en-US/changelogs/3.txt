@@ -1,0 +1,1 @@
+Encrypted vault for files, photos and notes (passphrase + security chip). Hardened mode: USB data off, block 2G, block unknown installs, Shield lockdown, auto-reboot, removal protection. Known stalkerware detection. Encrypted DNS falls back to the other resolver instead of failing.

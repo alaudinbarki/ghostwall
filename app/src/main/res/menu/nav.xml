@@ -4,4 +4,5 @@
     <item android:id="@+id/tab_apps" android:icon="@drawable/ic_apps" android:title="@string/tab_apps" />
     <item android:id="@+id/tab_shield" android:icon="@drawable/ic_shield" android:title="@string/tab_shield" />
     <item android:id="@+id/tab_monitor" android:icon="@drawable/ic_memory" android:title="@string/tab_monitor" />
+    <item android:id="@+id/tab_vault" android:icon="@drawable/ic_lock" android:title="@string/tab_vault" />
 </menu>

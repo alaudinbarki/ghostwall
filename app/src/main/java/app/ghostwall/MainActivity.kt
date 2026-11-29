@@ -32,7 +32,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var content: FrameLayout
     private lateinit var nav: NavigationBarView
-    private val screens = arrayOfNulls<Screen>(4)
+    private val screens = arrayOfNulls<Screen>(5)
     private var current = -1
     private var onVpnGranted: (() -> Unit)? = null
     private var onFilePicked: ((Uri) -> Unit)? = null
@@ -47,6 +47,15 @@ class MainActivity : AppCompatActivity() {
         if (uri != null) onFilePicked?.invoke(uri)
         onFilePicked = null
     }
+    private var onSaveTo: ((Uri) -> Unit)? = null
+    private val fileSaver = registerForActivityResult(ActivityResultContracts.CreateDocument("*/*")) { uri ->
+        if (uri != null) onSaveTo?.invoke(uri)
+        onSaveTo = null
+    }
+
+    /** Asks where to save a file (used to export out of the vault). */
+    fun saveFile(name: String, then: (Uri) -> Unit) { onSaveTo = then; fileSaver.launch(name) }
+
     private val adminRequest = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         onAdminResult?.invoke(); onAdminResult = null
     }
@@ -71,8 +80,8 @@ class MainActivity : AppCompatActivity() {
 
         nav.setOnItemSelectedListener { show(TAB_IDS.indexOf(it.itemId)); true }
         val tab = intent.getIntExtra(EXTRA_TAB, savedInstanceState?.getInt("tab") ?: TAB_STATUS)
-        nav.selectedItemId = TAB_IDS[tab.coerceIn(0, 3)]
-        if (current < 0) show(tab.coerceIn(0, 3))
+        nav.selectedItemId = TAB_IDS[tab.coerceIn(0, 4)]
+        if (current < 0) show(tab.coerceIn(0, 4))
     }
 
     /** On tablets, keep lines readable: cap content at 760dp and center it. */
@@ -90,7 +99,7 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         val tab = intent.getIntExtra(EXTRA_TAB, -1)
-        if (tab in 0..3) nav.selectedItemId = TAB_IDS[tab]
+        if (tab in 0..4) nav.selectedItemId = TAB_IDS[tab]
     }
 
     override fun onSaveInstanceState(out: Bundle) {
@@ -102,7 +111,8 @@ class MainActivity : AppCompatActivity() {
         TAB_STATUS -> StatusScreen(this)
         TAB_APPS -> AppsScreen(this)
         TAB_SHIELD -> ShieldScreen(this)
-        else -> MonitorScreen(this)
+        TAB_MONITOR -> MonitorScreen(this)
+        else -> app.ghostwall.ui.VaultScreen(this)
     }.also { screens[i] = it }
 
     fun show(i: Int) {
@@ -229,6 +239,7 @@ class MainActivity : AppCompatActivity() {
         const val TAB_APPS = 1
         const val TAB_SHIELD = 2
         const val TAB_MONITOR = 3
-        private val TAB_IDS = intArrayOf(R.id.tab_status, R.id.tab_apps, R.id.tab_shield, R.id.tab_monitor)
+        const val TAB_VAULT = 4
+        private val TAB_IDS = intArrayOf(R.id.tab_status, R.id.tab_apps, R.id.tab_shield, R.id.tab_monitor, R.id.tab_vault)
     }
 }

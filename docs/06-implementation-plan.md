@@ -69,8 +69,14 @@ Test APK: `Ghostwall-0.2.0-test.apk` (2.2 MB, release build signed with the loca
 - Encrypted DNS: automatic fallback to the other resolver; backoff now 3 failures → 60 s, never a full outage (found when one failure caused 5 minutes without DNS).
 - F-Droid: `fastlane/` store listing + screenshots, `fdroid/app.ghostwall.yml`; two clean builds were byte-identical (reproducible). Local checks: `.githooks/pre-push`.
 
+## Done (2026-11-29): vault → v0.3.0
+
+- Vault verified on the emulator: `VaultDeviceTest` (instrumented, real AndroidKeyStore) passes: create, wrong passphrase rejected, right one decrypts, no plaintext or file name on disk, passphrase change, erase. UI: create flow, add file, lockout message ("Wait 4 seconds") and FLAG_SECURE (screenshots come out black) seen on screen; accessibility now reads only "•••" from passphrase fields (was plain text before the fix). Requires a screen lock (key creation fails without one; the app now says so).
+- Emulator note: after many reboots the old emulator's SystemUI/keyguard crashed and input froze apps; a wiped emulator did not reproduce it. Freezes there were in Android's render thread, not app code.
+
 ## Not yet verified
 
+- Vault on real hardware (StrongBox path, large videos), and the full vault UI flow end to end by hand.
 - Real hardware: battery cost of Shield over a day, CPU frequency readout, usage-access lists, hardware attestation on a real Pixel/GrapheneOS phone (emulators have no Google-signed attestation).
 - Live camera/mic alerts and the screen-off battery-drain rule (need a real phone; the emulator can't open the camera or mic with the screen off from adb).
 

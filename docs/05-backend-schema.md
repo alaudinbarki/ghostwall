@@ -8,6 +8,8 @@ Status: FILLED 2026-11-26 from the code. There is no backend: Ghostwall has no s
 | Blocklists (one file per source: stevenblack, threats, bypass, custom) | `files/list-<key>.bin` (was `hosts.bin` in v0.1, migrated on load) | `GWBL` header (magic 0x4757424C, version 1, count) + sorted big-endian int64 FNV-1a hashes | `Blocklist.importStream` | until replaced or Remove |
 | Malware hash list | `files/malware.bin` | same `GWBL` format; values = first 8 bytes of SHA-256 | `AppScanner.importHashes` | until replaced |
 | Unlock log | device-protected storage `no_backup/unlock.log` (`/data/user_de/0/app.ghostwall/`) | lines `epochMillis,1|0` (1 = success), last 200 | `UnlockLog.append` | until Clear log |
+| Vault | `no_backup/vault/key.bin` (the master key, sealed twice: by the passphrase and by the hardware key store), `index.gwv` (encrypted list), `<random id>.gwv` per file | formats in docs/02 | `Vault` | until deleted / Erase vault (also deletes the KeyStore key) |
+| Vault lockout | SharedPreferences `vault` | `fails`, `until` | `Vault.unlock` | until a correct passphrase |
 | Watch timeline | `no_backup/watch.log` | lines `epochMillis\tKIND\tpkg\ttitle\tdetail`, last 300 | `EventLog.add` | until Clear |
 | Watch state | SharedPreferences `watch` | `on`, `last`, `bat`/`batAt`/`batInter`, `inter`, `day`, `up` (uid:bytes list), `alerted`, `ignored`, `drainAt`, `memAt` | `BackgroundWatch.check` | until uninstall |
 | Scan results, device checks | memory (`Store`) | objects | screens | process lifetime |
