@@ -207,3 +207,30 @@ class TtlTest {
         assertEquals(0, Ipv4Udp.u16(r, r.size - 8))
     }
 }
+
+class StalkerwareTest {
+    private val sample = """
+        # comment
+        TheTruthSpy	stalkerware	com.thetruth,com.spyzee	31A6ECECD97CF39BC4126B8745CD94A7C30BF81C
+        Hoverwatch	stalkerware	com.android.core.mngi	
+        broken line
+    """.trimIndent()
+
+    @Test fun matchesByPackageAndCertificate() {
+        val idx = StalkerwareIndex.parse(sample)
+        assertEquals("TheTruthSpy", idx.match("com.spyzee", emptyList()))
+        assertEquals("Hoverwatch", idx.match("com.android.core.mngi", emptyList()))
+        // Renamed app, same signing key: still caught.
+        assertEquals("TheTruthSpy", idx.match("com.renamed.app", listOf("31a6ececd97cf39bc4126b8745cd94a7c30bf81c")))
+        assertNull(idx.match("org.fdroid.fdroid", listOf("0000000000000000000000000000000000000000")))
+        assertEquals(2, idx.families)
+    }
+
+    @Test fun stalkerwareIsMalwareVerdict() {
+        val f = AppFacts("com.renamed.app", "System Update", false, "com.android.vending", 34, emptySet(), false, false,
+            false, false, false, false, stalkerware = "TheTruthSpy")
+        val a = RiskEngine.assess(f)
+        assertEquals(Verdict.MALWARE, a.verdict)
+        assertEquals(100, a.reasons.first().weight)
+    }
+}

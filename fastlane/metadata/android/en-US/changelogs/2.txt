@@ -1,0 +1,1 @@
+First public release: encrypted DNS, per-app internet block, HaGeZi threat lists, hardware attestation, access audit, hardening checks, background watch, unlock watch before first unlock, big CPU savings.

@@ -4,6 +4,16 @@ All notable changes to Ghostwall. Format: [Keep a Changelog](https://keepachange
 
 ## [Unreleased]
 
+### Added
+- **Hardened mode** (device owner, any Android phone): USB data off, block 2G, block installs from unknown sources, Shield always-on with lockdown, automatic reboot after hours locked, protection against removal. Everything is undone when you leave.
+- **Known stalkerware detection** by package name and signing certificate (Echap's indicators, CC BY 4.0), and their command-and-control servers are always blocked.
+- Encrypted DNS falls back to the other trusted resolver when the chosen one is blocked (never plain text); the Shield tab shows which resolver is in use.
+- F-Droid metadata (store texts, screenshots, reproducible-build recipe) and a local pre-push check (tests, lint, secret scan).
+
+### Fixed
+- A single failed lookup could pause encrypted DNS for 5 minutes; routes now pause only after 3 failures in a row, for 1 minute, and recover by themselves.
+- Notification taps could open the wrong tab when Ghostwall was already open.
+
 ## [0.2.0] - 2026-11-29
 
 First public release.

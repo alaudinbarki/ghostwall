@@ -34,6 +34,7 @@ class ShieldScreen(a: MainActivity) : Screen(a) {
     private val rowState = a.kv(a.getString(R.string.shield_key_state), "", M.attr.colorTertiary)
     private val rowLookups = a.kv(a.getString(R.string.shield_key_lookups), "", M.attr.colorOnSurface)
     private val rowBlocked = a.kv(a.getString(R.string.shield_key_blocked), "", M.attr.colorPrimary)
+    private val rowResolver = a.kv(a.getString(R.string.shield_key_resolver), "", M.attr.colorOnSurface)
     private val warnings = a.column()
     /** Shown only while encrypted lookups fail; built once, toggled by the 1 s tick. */
     private val encWarn = a.column().apply { visibility = View.GONE }
@@ -74,7 +75,7 @@ class ShieldScreen(a: MainActivity) : Screen(a) {
     init {
         col.addView(toggle, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = a.dp(8) })
         col.addView(a.prose(a.getString(R.string.shield_intro)))
-        counters.addView(rowState); counters.addView(rowLookups); counters.addView(rowBlocked)
+        counters.addView(rowState); counters.addView(rowLookups); counters.addView(rowBlocked); counters.addView(rowResolver)
         col.addView(counters)
         col.addView(encWarn)
         col.addView(warnings)
@@ -131,6 +132,9 @@ class ShieldScreen(a: MainActivity) : Screen(a) {
                 Bg.main.postDelayed({ setSwitch(toggle, ShieldStats.running || prefs.shieldWanted) }, 1500)
             } else {
                 prefs.shieldWanted = false
+                // With "always-on + lockdown", stopping Shield would cut the whole phone offline.
+                if (app.ghostwall.guard.HardenedMode.isOn(a, app.ghostwall.guard.HardenedMode.Control.VPN_LOCKDOWN))
+                    runCatching { app.ghostwall.guard.HardenedMode.set(a, app.ghostwall.guard.HardenedMode.Control.VPN_LOCKDOWN, false) }
                 ShieldVpnService.stop(a)
             }
         }
@@ -161,6 +165,7 @@ class ShieldScreen(a: MainActivity) : Screen(a) {
         val on = ShieldStats.running
         rowLookups.visibility = if (on) View.VISIBLE else View.GONE
         rowBlocked.visibility = if (on) View.VISIBLE else View.GONE
+        rowResolver.visibility = if (on) View.VISIBLE else View.GONE
         if (!on) {
             encWarn.visibility = View.GONE
             rowState.setKv(a.getString(if (prefs.shieldWanted) R.string.shield_state_starting else R.string.shield_state_off), M.attr.colorTertiary)
@@ -171,6 +176,13 @@ class ShieldScreen(a: MainActivity) : Screen(a) {
         val b = ShieldStats.blocked.get()
         rowState.setKv(a.getString(R.string.shield_state_on, Fmt.duration(System.currentTimeMillis() - ShieldStats.startedAt)), M.attr.colorPrimary)
         rowLookups.setKv("%,d".format(q), M.attr.colorOnSurface)
+        val chosen = a.getString(if (prefs.upstream == "cloudflare") R.string.resolver_cloudflare else R.string.resolver_quad9)
+        val other = a.getString(if (prefs.upstream == "cloudflare") R.string.resolver_quad9 else R.string.resolver_cloudflare)
+        rowResolver.setKv(when {
+            !prefs.encryptedDns -> a.getString(R.string.shield_resolver_plain, chosen)
+            ShieldStats.usingFallback -> a.getString(R.string.shield_resolver_fallback, other, chosen)
+            else -> a.getString(R.string.shield_resolver_encrypted, chosen)
+        }, if (!prefs.encryptedDns || ShieldStats.usingFallback) M.attr.colorTertiary else M.attr.colorPrimary)
         rowBlocked.setKv("%,d".format(b) + if (q > 0) a.getString(R.string.shield_blocked_pct, b * 100 / q) else "", M.attr.colorPrimary)
         setSwitch(toggle, true)
     }

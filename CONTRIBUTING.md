@@ -27,6 +27,14 @@ Read `docs/` first, especially `docs/02-technical-requirement.md` (how it works)
 - **Translations.** Copy `app/src/main/res/values/strings.xml` to `values-<lang>/strings.xml` (for example `values-ur/` for Urdu) and translate it. Keep every `%1$s` / `%1$d` placeholder.
 - **Testing on real phones.** Report what each check shows on your device and Android version.
 
+## Local checks (free, no CI needed)
+
+Turn on the pre-push hook once per clone. It runs the unit tests, lint and (if installed) a gitleaks secret scan before every `git push`, the same checks CI runs:
+
+```sh
+git config core.hooksPath .githooks
+```
+
 ## Pull requests
 
 - One change per pull request. Add or update unit tests for anything in `core/`.

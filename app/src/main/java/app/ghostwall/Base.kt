@@ -100,7 +100,9 @@ object Notifier {
     }
 
     private fun openApp(ctx: Context, tab: Int) = PendingIntent.getActivity(
-        ctx, tab, Intent(ctx, MainActivity::class.java).putExtra(MainActivity.EXTRA_TAB, tab),
+        ctx, tab, Intent(ctx, MainActivity::class.java).putExtra(MainActivity.EXTRA_TAB, tab)
+            // Make Android deliver the tab even when Ghostwall is already open.
+            .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 

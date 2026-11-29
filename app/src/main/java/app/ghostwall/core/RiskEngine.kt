@@ -14,6 +14,8 @@ data class AppFacts(
     val deviceAdminActive: Boolean,
     val notificationListenerEnabled: Boolean,
     val knownMalwareHash: Boolean,
+    /** Family name when the app matches known stalkerware indicators (package or signing key). */
+    val stalkerware: String? = null,
 )
 
 enum class Verdict { OK, REVIEW, HIGH, MALWARE }
@@ -54,6 +56,10 @@ object RiskEngine {
         val internet = (P + "INTERNET") in f.grantedPermissions
         fun has(p: String) = (P + p) in f.grantedPermissions
 
+        if (f.stalkerware != null) r += Reason(100, "Known stalkerware: ${f.stalkerware}",
+            "This app matches public indicators of stalkerware, software used to secretly spy on a person. " +
+                "Before removing it, think about your safety: the person who installed it may notice. " +
+                "Help: stopstalkerware.org")
         if (f.knownMalwareHash) r += Reason(100, "Matches a known malware file",
             "This exact app file is on your imported malware hash list. Uninstall it.")
         if (f.accessibilityEnabled) r += Reason(40, "Accessibility service is on",
@@ -90,7 +96,7 @@ object RiskEngine {
         r.sortByDescending { it.weight }
         val score = r.sumOf { it.weight }.coerceAtMost(100)
         val verdict = when {
-            f.knownMalwareHash -> Verdict.MALWARE
+            f.knownMalwareHash || f.stalkerware != null -> Verdict.MALWARE
             score >= HIGH_AT -> Verdict.HIGH
             score >= REVIEW_AT -> Verdict.REVIEW
             else -> Verdict.OK

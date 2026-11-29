@@ -31,11 +31,15 @@ class StatusScreen(a: MainActivity) : Screen(a) {
     private val checksBox = a.column()
     private val unlockBox = a.column()
 
+    private val hardened = HardenedSection(a)
+
     init {
         col.addView(a.section(a.getString(R.string.status_section_status)))
         col.addView(readout)
         col.addView(a.section(a.getString(R.string.status_section_checks)))
         col.addView(checksBox)
+        col.addView(a.section(a.getString(R.string.hard_section)))
+        col.addView(hardened.view)
         col.addView(a.section(a.getString(R.string.status_section_unlock)))
         col.addView(unlockBox)
         col.addView(a.section(a.getString(R.string.status_section_privacy)))
@@ -46,6 +50,7 @@ class StatusScreen(a: MainActivity) : Screen(a) {
     override fun onShow() {
         renderReadout()
         renderUnlock()
+        hardened.render()
         val cached = Store.checks
         if (cached != null && System.currentTimeMillis() - Store.checksAt < Store.CHECKS_FRESH_MS) { renderChecks(cached); return }
         Bg.run({ DeviceAuditor.run(a) }) { r ->
@@ -131,7 +136,12 @@ class StatusScreen(a: MainActivity) : Screen(a) {
         if (log.isNotEmpty()) unlockBox.addView(panel)
         unlockBox.addView(a.buttonRow(
             a.button(a.getString(R.string.status_clear_log), OUTLINED) { UnlockLog.clear(a); renderUnlock(); renderReadout() },
-            a.button(a.getString(R.string.status_turn_off), TEXT_BTN) { UnlockWatchAdmin.disable(a); Bg.main.postDelayed({ renderUnlock(); renderReadout() }, 400) },
+            a.button(a.getString(R.string.status_turn_off), TEXT_BTN) {
+                // As device owner the admin role can't be dropped on its own; leaving hardened mode does it.
+                if (app.ghostwall.guard.HardenedMode.isDeviceOwner(a)) { a.snack(a.getString(R.string.unlock_owner_note)); return@button }
+                runCatching { UnlockWatchAdmin.disable(a) }
+                Bg.main.postDelayed({ renderUnlock(); renderReadout() }, 400)
+            },
         ).apply { (layoutParams as? LinearLayout.LayoutParams)?.topMargin = a.dp(8) })
     }
 }

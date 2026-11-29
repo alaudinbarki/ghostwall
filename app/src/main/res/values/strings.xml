@@ -361,8 +361,8 @@
     <string name="access_grant_usage">Grant usage access</string>
     <string name="access_unused_none">No app unused for %1$d days holds sensitive access.</string>
     <string name="access_unused_hint">Not opened for %1$d days or more, but still allowed in. Uninstall them or take the access away.</string>
-    <string name="shield_enc_failing_title">Encrypted lookups are failing on this network</string>
-    <string name="shield_enc_failing_detail">This network seems to block encrypted DNS to the chosen resolver, so lookups fail instead of leaking in plain text. Try the other resolver, or turn encryption off for this network.</string>
+    <string name="shield_enc_failing_title">Encrypted lookups are blocked on this network</string>
+    <string name="shield_enc_failing_detail">This network blocks encrypted DNS to both Quad9 and Cloudflare, so lookups fail instead of leaking in plain text. Turn encryption off to get online on this network.</string>
     <string name="shield_enc_switch_resolver">Switch resolver</string>
     <string name="shield_enc_switched">Switched resolver</string>
     <string name="shield_enc_turn_off">Turn off</string>
@@ -371,4 +371,36 @@
         <item quantity="one">%1$s · %2$d app</item>
         <item quantity="other">%1$s · %2$d apps</item>
     </plurals>
+    <!-- Hardened mode (device owner) -->
+    <string name="hard_section">hardened mode</string>
+    <string name="hard_setup_intro">GrapheneOS-style controls for any Android phone: USB data off, 2G blocked, no installs from unknown sources, Shield locked on, automatic reboot while locked. Android only allows these for a \"device owner\" app, set once from a computer.</string>
+    <string name="hard_setup_steps">1. Back up, then remove all accounts in Settings → Accounts (Android requires this; add them back afterwards).\n2. Turn on USB debugging and connect the phone to a computer with adb.\n3. Run the command above.\n4. Add your accounts back and turn USB debugging off.\n\nYou can leave hardened mode at any time from this screen; Ghostwall undoes everything it changed. It still never locks or wipes your phone.</string>
+    <string name="hard_copy">Copy command</string>
+    <string name="hard_copied">Command copied</string>
+    <string name="hard_on_intro">Ghostwall is device owner. Turn on what you want; each switch can be undone.</string>
+    <string name="hard_usb">USB data off (charging only)</string>
+    <string name="hard_usb_detail">Blocks data over the USB port, so a stolen or seized phone can\'t be read or attacked through a cable. Charging still works. Turn it off when you need to connect to a computer.</string>
+    <string name="hard_2g">Block 2G</string>
+    <string name="hard_2g_detail">2G has no real encryption and fake cell towers use it to intercept calls and SMS. Blocking it can cost signal where only 2G exists.</string>
+    <string name="hard_unknown">Block installs from unknown sources</string>
+    <string name="hard_unknown_detail">Only app stores can install apps; files, browsers and other apps can\'t. Stops most malware delivery. Turn it off to sideload on purpose.</string>
+    <string name="hard_vpn">Keep Shield on, no leaks</string>
+    <string name="hard_vpn_detail">Android keeps Shield running and blocks all traffic if it ever stops, so nothing slips past filtering. Turning Shield off also turns this off.</string>
+    <string name="hard_vpn_needs_shield">Turn Shield on first</string>
+    <string name="hard_reboot">Restart after hours locked</string>
+    <string name="hard_reboot_detail">Like GrapheneOS: if the phone stays locked this long, it restarts. Your data goes back to fully encrypted until the PIN is entered, and anything hiding in memory is cleared. Needs Usage access.</string>
+    <string name="hard_reboot_needs_usage">Grant Usage access first (Monitor tab)</string>
+    <string name="hard_reboot_hours">%1$d hours</string>
+    <string name="hard_uninstall">Protect Ghostwall from removal</string>
+    <string name="hard_uninstall_detail">Ghostwall can\'t be uninstalled while this is on, so a thief or malware can\'t remove it quietly. Leave hardened mode first to uninstall.</string>
+    <string name="hard_leave">Leave hardened mode</string>
+    <string name="hard_left">Hardened mode is off and everything is undone</string>
+    <string name="hard_failed">Android refused: %1$s</string>
+    <string name="shield_key_resolver">resolver</string>
+    <string name="resolver_quad9">Quad9</string>
+    <string name="resolver_cloudflare">Cloudflare</string>
+    <string name="shield_resolver_encrypted">%1$s · encrypted</string>
+    <string name="shield_resolver_fallback">%1$s · encrypted (%2$s is blocked here)</string>
+    <string name="shield_resolver_plain">%1$s · not encrypted</string>
+    <string name="unlock_owner_note">Unlock watch stays on while hardened mode is on. Leave hardened mode to turn it off.</string>
 </resources>

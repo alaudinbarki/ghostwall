@@ -24,7 +24,8 @@ import javax.net.ssl.SSLSocketFactory
  *    accepts HTTP/1.1; Quad9 requires HTTP/2, which Android's built-in client lacks (measured
  *    2026-11-28: Quad9 answers HTTP 505).
  *
- * A route that fails is skipped for five minutes so lookups don't keep waiting on it.
+ * A route that fails three times in a row is skipped for a minute so lookups don't keep waiting
+ * on it; if every route is skipped, it is tried anyway, so DNS recovers by itself.
  */
 class EncryptedDns(
     private val vpn: VpnService,
@@ -36,18 +37,30 @@ class EncryptedDns(
     private val tls = SSLSocketFactory.getDefault() as SSLSocketFactory
     @Volatile private var dotBrokenUntil = 0L
     @Volatile private var dohBrokenUntil = 0L
+    @Volatile private var dotFails = 0
+    @Volatile private var dohFails = 0
 
     /** Returns the answer, or throws when every encrypted route failed. */
     fun resolve(query: ByteArray): ByteArray {
         val now = System.currentTimeMillis()
+        val dotPaused = now < dotBrokenUntil
+        val dohUsable = dohUrl != null && now >= dohBrokenUntil
         var last: Exception? = null
-        if (now >= dotBrokenUntil) {
-            try { return dot(query) } catch (e: Exception) { last = e; dotBrokenUntil = now + BACKOFF_MS }
+        // Skip DoT only while it is paused AND DoH is available; if everything is paused, still
+        // try DoT so a short hiccup can never turn into minutes without DNS.
+        if (!dotPaused || !dohUsable) {
+            try { return dot(query).also { dotFails = 0; dotBrokenUntil = 0 } } catch (e: Exception) {
+                last = e
+                if (++dotFails >= FAILS_TO_PAUSE) { dotBrokenUntil = now + BACKOFF_MS; dotFails = 0 }
+            }
         }
-        if (dohUrl != null && now >= dohBrokenUntil) {
-            try { return doh(dohUrl, query) } catch (e: Exception) { last = e; dohBrokenUntil = now + BACKOFF_MS }
+        if (dohUrl != null && (dohUsable || last != null)) {
+            try { return doh(dohUrl, query).also { dohFails = 0; dohBrokenUntil = 0 } } catch (e: Exception) {
+                last = e
+                if (++dohFails >= FAILS_TO_PAUSE) { dohBrokenUntil = now + BACKOFF_MS; dohFails = 0 }
+            }
         }
-        throw last ?: IOException("all encrypted routes are paused after recent failures")
+        throw last ?: IOException("no encrypted route")
     }
 
     private fun dot(query: ByteArray): ByteArray {
@@ -106,6 +119,12 @@ class EncryptedDns(
         return Dns.withId(resp, resp.size, id)
     }
 
+    /** True when no route is paused, i.e. the last attempts on this resolver worked. */
+    fun isHealthy(): Boolean {
+        val now = System.currentTimeMillis()
+        return dotFails == 0 && now >= dotBrokenUntil
+    }
+
     fun close() {
         while (true) { val s = idle.poll() ?: break; runCatching { s.close() } }
     }
@@ -113,6 +132,9 @@ class EncryptedDns(
     companion object {
         private const val CONNECT_MS = 3000
         private const val READ_MS = 4000
-        private const val BACKOFF_MS = 5 * 60_000L
+        /** A route is skipped only after this many failures in a row... */
+        private const val FAILS_TO_PAUSE = 3
+        /** ...and only for a minute. */
+        private const val BACKOFF_MS = 60_000L
     }
 }

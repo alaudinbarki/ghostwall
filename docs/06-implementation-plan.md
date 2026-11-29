@@ -62,6 +62,13 @@ Test APK: `Ghostwall-0.2.0-test.apk` (2.2 MB, release build signed with the loca
 - Repo security: private vulnerability reporting, Dependabot alerts + security fixes, secret scanning + push protection, read-only workflow token, `main` protected from force-push/deletion, actions pinned to commit SHAs, CodeQL (security-extended) weekly.
 - Blocked: GitHub Actions don't run because the owner's GitHub account is locked for a billing issue ("The job was not started because your account is locked due to a billing issue", 2026-11-29). CI/CodeQL badges show failure until that is fixed; 8 Dependabot PRs (incl. AGP 9, Kotlin 2.4, Material 1.14, actions v6/v7) wait for CI and must not be merged untested.
 
+## Done (2026-11-29): hardened mode, stalkerware, F-Droid, local checks
+
+- Hardened mode (`guard/HardenedMode.kt`, Status tab) verified on the emulator as device owner: 2G block and unknown-sources block show in `dumpsys user`; USB data signaling off; always-on VPN with lockdown in secure settings; uninstall blocked (`adb uninstall` → DELETE_FAILED); "Leave hardened mode" undid all of it and `dpm list-owners` → "no owners". Auto-reboot armed (18 h) but the reboot itself is untested (needs 18 h locked).
+- Stalkerware: 118 families / 929 C2 hosts bundled from Echap (CC BY 4.0), refreshed with `tools/update-stalkerware.py`.
+- Encrypted DNS: automatic fallback to the other resolver; backoff now 3 failures → 60 s, never a full outage (found when one failure caused 5 minutes without DNS).
+- F-Droid: `fastlane/` store listing + screenshots, `fdroid/app.ghostwall.yml`; two clean builds were byte-identical (reproducible). Local checks: `.githooks/pre-push`.
+
 ## Not yet verified
 
 - Real hardware: battery cost of Shield over a day, CPU frequency readout, usage-access lists, hardware attestation on a real Pixel/GrapheneOS phone (emulators have no Google-signed attestation).

@@ -1,0 +1,35 @@
+# F-Droid metadata for Ghostwall, ready to submit to https://gitlab.com/fdroid/fdroiddata
+# (copy to metadata/app.ghostwall.yml in a fork of fdroiddata and open a merge request).
+# Reproducible build: F-Droid builds from source, and if the result matches the signed APK
+# from GitHub Releases it publishes the developer-signed APK (same key as GitHub, so users
+# can move between the two and keep updates).
+Categories:
+  - Security
+  - Connectivity
+  - System
+License: GPL-3.0-or-later
+AuthorName: alaudinbarki
+SourceCode: https://github.com/alaudinbarki/ghostwall
+IssueTracker: https://github.com/alaudinbarki/ghostwall/issues
+Changelog: https://github.com/alaudinbarki/ghostwall/blob/HEAD/CHANGELOG.md
+
+AutoName: Ghostwall
+
+RepoType: git
+Repo: https://github.com/alaudinbarki/ghostwall.git
+Binaries: https://github.com/alaudinbarki/ghostwall/releases/download/v%v/Ghostwall-%v.apk
+
+Builds:
+  - versionName: 0.2.0
+    versionCode: 2
+    commit: v0.2.0
+    subdir: app
+    gradle:
+      - yes
+
+AllowedAPKSigningKeys: 9ef41c701c6ef16487eb02a971d2834241b5a6e84d451996008c446c0f8cf131
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.2.0
+CurrentVersionCode: 2

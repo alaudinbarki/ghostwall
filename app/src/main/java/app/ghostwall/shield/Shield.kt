@@ -56,6 +56,8 @@ object ShieldStats {
     /** Lookups the upstream (encrypted or plain) server failed to answer. */
     val upstreamErrors = AtomicLong()
     @Volatile var lastUpstreamOk = 0L
+    /** True while lookups go to the other resolver because the chosen one is blocked. */
+    @Volatile var usingFallback = false
     @Volatile var lastUpstreamError = 0L
 
     /** True when lookups are currently failing upstream (last result was a failure). */
@@ -107,6 +109,14 @@ object Blocklist {
         builtin ?: ctx.assets.open("builtin_blocklist.txt").bufferedReader().use(HostsParser::parse).also { builtin = it }
     }
 
+    @Volatile private var stalkerHosts: HashIndex? = null
+
+    /** Command-and-control servers of known stalkerware (Echap, CC BY 4.0): always blocked, exact names. */
+    fun stalkerwareHosts(ctx: Context): HashIndex = stalkerHosts ?: synchronized(this) {
+        stalkerHosts ?: runCatching { ctx.assets.open("stalkerware_hosts.txt").bufferedReader().use(HostsParser::parse) }
+            .getOrDefault(HashIndex.EMPTY).also { stalkerHosts = it }
+    }
+
     /** Domain count from the 12-byte header only, without loading the list. */
     fun count(ctx: Context, src: ListSource): Int = runCatching {
         java.io.RandomAccessFile(file(ctx, src), "r").use { f -> f.seek(8); f.readInt() }
@@ -119,7 +129,7 @@ object Blocklist {
     fun load(ctx: Context): DomainMatcher {
         // v0.1 kept a single downloaded list in hosts.bin; it was StevenBlack.
         File(ctx.filesDir, "hosts.bin").takeIf { it.isFile }?.renameTo(file(ctx, ListSource.ADS))
-        val exact = HashIndex.merge(ListSource.entries.filter { !it.wildcard }.map { read(ctx, it) })
+        val exact = HashIndex.merge(listOf(stalkerwareHosts(ctx)) + ListSource.entries.filter { !it.wildcard }.map { read(ctx, it) })
         val wild = HashIndex.merge(listOf(builtin(ctx)) + ListSource.entries.filter { it.wildcard }.map { read(ctx, it) })
         return DomainMatcher(exact, wild, Prefs(ctx).allowlist)
     }
@@ -187,6 +197,8 @@ class ShieldVpnService : VpnService(), Runnable {
     @Volatile private var blockedUids = IntArray(0)
     @Volatile private var upstream: List<InetAddress> = emptyList()
     @Volatile private var encrypted: EncryptedDns? = null
+    /** The other trusted resolver, used only when the chosen one is unreachable (still encrypted). */
+    @Volatile private var encryptedAlt: EncryptedDns? = null
     @Volatile private var thread: Thread? = null
     private var pool: ThreadPoolExecutor? = null
     private val writeLock = Any()
@@ -288,11 +300,13 @@ class ShieldVpnService : VpnService(), Runnable {
         val cloudflare = prefs.upstream == "cloudflare"
         // Literal IPs: InetAddress.getByName does no DNS lookup for them.
         upstream = (if (cloudflare) CLOUDFLARE else QUAD9).map(InetAddress::getByName)
-        val old = encrypted
-        encrypted = if (!prefs.encryptedDns) null
-            else if (cloudflare) EncryptedDns(this, CLOUDFLARE.map(InetAddress::getByName), "cloudflare-dns.com", URL(DOH_CLOUDFLARE))
-            else EncryptedDns(this, QUAD9.map(InetAddress::getByName), "dns.quad9.net", null) // Quad9 DoH needs HTTP/2
-        old?.close()
+        val old = listOf(encrypted, encryptedAlt)
+        val cf = { EncryptedDns(this, CLOUDFLARE.map(InetAddress::getByName), "cloudflare-dns.com", URL(DOH_CLOUDFLARE)) }
+        val q9 = { EncryptedDns(this, QUAD9.map(InetAddress::getByName), "dns.quad9.net", null) } // Quad9 DoH needs HTTP/2
+        encrypted = if (!prefs.encryptedDns) null else if (cloudflare) cf() else q9()
+        encryptedAlt = if (!prefs.encryptedDns) null else if (cloudflare) q9() else cf()
+        ShieldStats.usingFallback = false
+        old.forEach { it?.close() }
         blockedUids = prefs.blockedApps.mapNotNull { pkg -> runCatching { packageManager.getPackageUid(pkg, 0) }.getOrNull() }
             .toIntArray().apply { sort() }
     }
@@ -347,7 +361,13 @@ class ShieldVpnService : VpnService(), Runnable {
             return
         }
         val enc = encrypted
-        val answer = if (enc == null) udp(p) else runCatching { enc.resolve(p.buffer) }.onFailure { e ->
+        val answer = if (enc == null) udp(p) else runCatching { enc.resolve(p.buffer) }.recoverCatching { first ->
+            // The chosen resolver is unreachable (some networks block it): use the other trusted
+            // resolver, still encrypted. Plain text is never used.
+            val alt = encryptedAlt ?: throw first
+            alt.resolve(p.buffer).also { ShieldStats.usingFallback = true }
+        }.onSuccess { if (ShieldStats.usingFallback && runCatching { enc.isHealthy() }.getOrDefault(false)) ShieldStats.usingFallback = false }
+        .onFailure { e ->
             // Error type only, never the domain: nothing about your browsing goes into the log.
             android.util.Log.w("Ghostwall", "encrypted DNS failed: ${e.javaClass.simpleName}: ${e.message}")
         }.getOrNull()

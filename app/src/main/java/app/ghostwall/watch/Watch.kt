@@ -113,12 +113,15 @@ object BackgroundWatch {
 
     fun enable(ctx: Context, on: Boolean) {
         WatchState(ctx).enabled = on
-        if (on) schedule(ctx) else ctx.getSystemService(JobScheduler::class.java).cancel(JOB_ID)
+        if (needed(ctx)) schedule(ctx) else ctx.getSystemService(JobScheduler::class.java).cancel(JOB_ID)
     }
 
     /** Idempotent: safe to call on every app open. */
+    /** The job runs if the background watch or hardened-mode auto-reboot needs it. */
+    private fun needed(ctx: Context) = WatchState(ctx).enabled || app.ghostwall.guard.HardenedMode.rebootHours(ctx) > 0
+
     fun schedule(ctx: Context) {
-        if (!WatchState(ctx).enabled) return
+        if (!needed(ctx)) return
         val js = ctx.getSystemService(JobScheduler::class.java)
         if (js.getPendingJob(JOB_ID) != null) return
         js.schedule(JobInfo.Builder(JOB_ID, ComponentName(ctx, WatchJob::class.java))
@@ -321,7 +324,8 @@ object BackgroundWatch {
 class WatchJob : JobService() {
     override fun onStartJob(params: JobParameters): Boolean {
         Bg.fire {
-            runCatching { BackgroundWatch.check(this) }
+            if (runCatching { app.ghostwall.guard.HardenedMode.maybeReboot(this) }.getOrDefault(false)) return@fire
+            if (BackgroundWatch.isEnabled(this)) runCatching { BackgroundWatch.check(this) }
             jobFinished(params, false)
         }
         return true

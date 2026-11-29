@@ -1,0 +1,32 @@
+<p>Ghostwall is a free, open-source security app for Android. It is fast, small, and it answers to you only: no accounts, no analytics, no ads, no tracking, and no third-party libraries beyond AndroidX and Material.</p>
+
+<p><b>Shield</b></p>
+<ul>
+<li>Blocks ads, trackers, malware, phishing and scam domains for every app with a local DNS filter (built-in list, StevenBlack, HaGeZi threat feeds: about 270,000 domains in about 2 MB of memory).</li>
+<li>Encrypted DNS (DNS-over-TLS to Quad9 or Cloudflare). Never falls back to plain text.</li>
+<li>Shows which app looked up which site, and cuts any app off the internet.</li>
+</ul>
+
+<p><b>Apps</b></p>
+<ul>
+<li>Scans every installed app for what malware actually uses: screen control, notification reading, device admin, SMS, overlays, sideloading.</li>
+<li>Access audit: who can use your camera, microphone, location, contacts and files, and which unused apps still hold that access.</li>
+<li>Optional malware hash list import.</li>
+</ul>
+
+<p><b>Status</b></p>
+<ul>
+<li>Hardware attestation, like GrapheneOS's Auditor: the phone's security chip confirms whether the bootloader is locked and the system is genuine, verified against Google's root keys.</li>
+<li>Checks for backdoors and weak spots: screen lock, patch age, debugging, root, user certificates, accessibility and notification access, open Wi-Fi, NFC, Android 16 Advanced Protection and more.</li>
+<li>Unlock watch: alerts after repeated wrong PINs, even right after a reboot.</li>
+</ul>
+
+<p><b>Monitor</b></p>
+<ul>
+<li>Memory, CPU, heat, battery, storage and network.</li>
+<li>Background watch: alerts when an app uploads data in the background, runs for long with the screen off, drains the battery, or when the camera or microphone turns on while the screen is off.</li>
+</ul>
+
+<p>Ghostwall uses almost no battery: nothing polls in the background except a 15-minute system job.</p>
+
+<p>Ghostwall cannot replace GrapheneOS's operating-system hardening; it brings what an app can do to any Android phone.</p>

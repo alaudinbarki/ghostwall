@@ -14,6 +14,7 @@ import android.view.accessibility.AccessibilityManager
 import app.ghostwall.core.AppFacts
 import app.ghostwall.core.Assessment
 import app.ghostwall.core.HashIndex
+import app.ghostwall.core.KeyAttestation
 import app.ghostwall.core.LongList
 import app.ghostwall.core.RiskEngine
 import java.io.File
@@ -34,6 +35,7 @@ class AppScanner(private val ctx: Context) {
         val listeners: Set<String>?,
         val admins: Set<String>,
         val hashes: HashIndex,
+        val stalkerware: app.ghostwall.core.StalkerwareIndex,
     )
 
     private fun snapshot(hashes: HashIndex): Context2 {
@@ -43,7 +45,7 @@ class AppScanner(private val ctx: Context) {
             .mapNotNull { it.resolveInfo?.serviceInfo?.packageName }.toSet()
         val admins = ctx.getSystemService(DevicePolicyManager::class.java).activeAdmins
             ?.map { it.packageName }?.toSet().orEmpty()
-        return Context2(launcher, a11y, enabledNotificationListeners(ctx), admins, hashes)
+        return Context2(launcher, a11y, enabledNotificationListeners(ctx), admins, hashes, stalkerwareIndex(ctx))
     }
 
     private fun queryLauncher(): Set<String> {
@@ -76,13 +78,13 @@ class AppScanner(private val ctx: Context) {
 
     @Suppress("DEPRECATION")
     private fun installed(): List<PackageInfo> =
-        if (Build.VERSION.SDK_INT >= 33) pm.getInstalledPackages(PackageManager.PackageInfoFlags.of(PackageManager.GET_PERMISSIONS.toLong()))
-        else pm.getInstalledPackages(PackageManager.GET_PERMISSIONS)
+        if (Build.VERSION.SDK_INT >= 33) pm.getInstalledPackages(PackageManager.PackageInfoFlags.of(FLAGS.toLong()))
+        else pm.getInstalledPackages(FLAGS)
 
     @Suppress("DEPRECATION")
     private fun packageInfo(pkg: String): PackageInfo =
-        if (Build.VERSION.SDK_INT >= 33) pm.getPackageInfo(pkg, PackageManager.PackageInfoFlags.of(PackageManager.GET_PERMISSIONS.toLong()))
-        else pm.getPackageInfo(pkg, PackageManager.GET_PERMISSIONS)
+        if (Build.VERSION.SDK_INT >= 33) pm.getPackageInfo(pkg, PackageManager.PackageInfoFlags.of(FLAGS.toLong()))
+        else pm.getPackageInfo(pkg, FLAGS)
 
     private fun factsFor(pi: PackageInfo, c: Context2): AppFacts? {
         val ai = pi.applicationInfo ?: return null
@@ -111,6 +113,7 @@ class AppScanner(private val ctx: Context) {
             deviceAdminActive = pi.packageName in c.admins,
             notificationListenerEnabled = c.listeners?.contains(pi.packageName) == true,
             knownMalwareHash = hashMatch,
+            stalkerware = c.stalkerware.match(pi.packageName, certSha1s(pi)),
         )
     }
 
@@ -131,6 +134,17 @@ class AppScanner(private val ctx: Context) {
         }.getOrNull()
     }
 
+    /** SHA-1 of each signing certificate (uppercase hex), the form stalkerware indicators use. */
+    @Suppress("DEPRECATION")
+    private fun certSha1s(pi: PackageInfo): List<String> {
+        val sigs = if (Build.VERSION.SDK_INT >= 28) pi.signingInfo?.let {
+            if (it.hasMultipleSigners()) it.apkContentsSigners else it.signingCertificateHistory
+        } else pi.signatures
+        if (sigs == null) return emptyList()
+        val md = MessageDigest.getInstance("SHA-1")
+        return sigs.map { KeyAttestation.hex(md.digest(it.toByteArray())).uppercase() }
+    }
+
     private val ops by lazy { ctx.getSystemService(android.app.AppOpsManager::class.java) }
 
     @Suppress("DEPRECATION")
@@ -140,6 +154,19 @@ class AppScanner(private val ctx: Context) {
     }.getOrDefault(true)
 
     companion object {
+        @Suppress("DEPRECATION")
+        private val FLAGS = PackageManager.GET_PERMISSIONS or
+            (if (Build.VERSION.SDK_INT >= 28) PackageManager.GET_SIGNING_CERTIFICATES else PackageManager.GET_SIGNATURES)
+
+        @Volatile private var stalkerIdx: app.ghostwall.core.StalkerwareIndex? = null
+
+        /** Bundled stalkerware indicators, parsed once per process (~35 KB of text). */
+        fun stalkerwareIndex(ctx: Context): app.ghostwall.core.StalkerwareIndex = stalkerIdx ?: synchronized(this) {
+            stalkerIdx ?: runCatching {
+                ctx.assets.open("stalkerware.txt").bufferedReader().use { app.ghostwall.core.StalkerwareIndex.parse(it.readText()) }
+            }.getOrDefault(app.ghostwall.core.StalkerwareIndex.EMPTY).also { stalkerIdx = it }
+        }
+
         /** Special-access permissions and the app op that really controls each. */
         private val SPECIAL = mapOf(
             "android.permission.SYSTEM_ALERT_WINDOW" to "android:system_alert_window",

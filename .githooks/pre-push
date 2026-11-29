@@ -1,0 +1,12 @@
+#!/bin/sh
+# Ghostwall pre-push check: runs the same checks as CI, locally and for free.
+# Enabled per clone with:  git config core.hooksPath .githooks
+# Skip once (not recommended): git push --no-verify
+set -e
+echo "ghostwall: running unit tests and lint before push..."
+./gradlew --console=plain -q testDebugUnitTest lintDebug
+if command -v gitleaks >/dev/null 2>&1; then
+  echo "ghostwall: scanning commits for secrets..."
+  gitleaks detect --no-banner --redact -v >/dev/null 2>&1 || { echo "gitleaks found a possible secret. Push stopped."; exit 1; }
+fi
+echo "ghostwall: all checks passed."
