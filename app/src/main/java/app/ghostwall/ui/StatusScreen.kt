@@ -43,6 +43,15 @@ class StatusScreen(a: MainActivity) : Screen(a) {
         col.addView(a.section(a.getString(R.string.status_section_unlock)))
         col.addView(unlockBox)
         col.addView(a.section(a.getString(R.string.status_section_privacy)))
+        col.addView(com.google.android.material.materialswitch.MaterialSwitch(a).apply {
+            text = a.getString(R.string.status_shots)
+            setTextAppearance(a.attrStyle(com.google.android.material.R.attr.textAppearanceTitleSmall))
+            minimumHeight = a.dp(56)
+            setPadding(a.dp(16), 0, a.dp(16), 0)
+            isChecked = !app.ghostwall.Prefs(a).allowScreenshots
+            setOnCheckedChangeListener { _, block -> app.ghostwall.Prefs(a).allowScreenshots = !block; a.protectWindow() }
+        })
+        col.addView(a.prose(a.getString(R.string.status_shots_detail)))
         col.addView(a.prose(a.getString(R.string.status_privacy)))
         checksBox.addView(a.prose(a.getString(R.string.status_checking)))
     }

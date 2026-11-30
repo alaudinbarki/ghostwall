@@ -12,7 +12,8 @@ Include the Ghostwall version, phone and Android version, and steps to reproduce
 
 | Version | Supported |
 |---|---|
-| 0.3.x | ✅ |
+| 0.4.x | ✅ |
+| 0.3.x | ❌ (please update) |
 | 0.2.x | ❌ (please update) |
 | < 0.2 | ❌ (never published) |
 
@@ -27,8 +28,8 @@ Official APKs are signed with this key (SHA-256 of the signing certificate):
 Check before installing:
 
 ```sh
-apksigner verify --print-certs Ghostwall-0.3.0.apk   # "Signer #1 certificate SHA-256 digest" must match (without colons)
-shasum -a 256 Ghostwall-0.3.0.apk                    # must match SHA256SUMS in the release
+apksigner verify --print-certs Ghostwall-0.4.0.apk   # "Signer #1 certificate SHA-256 digest" must match (without colons)
+shasum -a 256 Ghostwall-0.4.0.apk                    # must match SHA256SUMS in the release
 ```
 
 Android also enforces this: an update signed with any other key will not install over Ghostwall. The signing key is kept offline by the maintainer and is never uploaded to GitHub or CI.
@@ -39,6 +40,7 @@ Android also enforces this: an update signed with any other key will not install
 - DNS lookups leaking past the Shield, or leaving unencrypted while encrypted DNS is on.
 - A blocked app reaching the internet through Ghostwall's own DNS handling.
 - Any way to read vault contents or file names without the passphrase, to bypass the guess delay, or to recover plaintext from Ghostwall's storage.
+- A way to capture Ghostwall's screen, read it through an accessibility service, or tap-jack its switches.
 - Hardware attestation accepting a chain that isn't rooted in Google's attestation keys.
 - Crashes or hangs from malformed packets, DNS answers, hosts files, hash lists or attestation records.
 - Anything that makes Ghostwall send data somewhere the user did not choose.

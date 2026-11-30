@@ -452,4 +452,23 @@
     <string name="vault_how">Files are encrypted with AES-256. The key needs both your passphrase and this phone\'s security chip, and the chip only helps while the phone is unlocked. So vault files copied off the phone can\'t be opened anywhere else, and the passphrase can\'t be guessed on a computer. Wrong guesses here are slowed down, up to one hour. Screenshots are blocked while the vault is open, and the keyboard is asked not to learn your passphrase.\n\nWhat it can\'t stop: someone who watches you type the passphrase, or malware with root access on an unlocked phone while the vault is open.</string>
     <string name="vault_need_lock">Set a screen lock first</string>
     <string name="vault_need_lock_detail">The vault\'s key lives in your phone\'s security chip and only works while the phone is unlocked. Without a PIN, pattern or password that protection means nothing, so the vault needs one.</string>
+    <!-- Self-defense and surveillance points -->
+    <string name="self_genuine">This is the official Ghostwall</string>
+    <string name="self_genuine_detail">Its signature matches the official release key, so nobody has rebuilt it with something hidden inside.</string>
+    <string name="self_fake">This copy of Ghostwall is not the official one</string>
+    <string name="self_fake_detail">It was signed by a different key than the official releases. It may have been rebuilt with spyware inside. Uninstall it and install Ghostwall from GitHub Releases or F-Droid.</string>
+    <string name="self_hooked">Something is hooked into Ghostwall</string>
+    <string name="self_hooked_detail">Found: %1$s. These tools can read and change what an app does while it runs. On your own phone this means root tools or malware are active.</string>
+    <string name="self_debugged">A debugger is attached to Ghostwall</string>
+    <string name="self_debugged_detail">Another program is inspecting Ghostwall while it runs. If you didn\'t start this yourself, treat the phone as compromised.</string>
+    <string name="self_clean">Nothing is tampering with Ghostwall</string>
+    <string name="self_clean_detail">No debugger and no hooking tools (Frida, Xposed, LSPosed, Riru, Zygisk) are attached to it.</string>
+    <string name="self_kbd">Your keyboard came from outside an app store: %1$s</string>
+    <string name="self_sms">Your SMS app came from outside an app store: %1$s</string>
+    <string name="self_dialer">Your phone app came from outside an app store: %1$s</string>
+    <string name="self_default_detail">This app sees everything in its area: every password you type, every login code, every call. Sideloaded ones are a classic stalkerware setup. Switch to the phone\'s own or one from an app store unless you trust where it came from.</string>
+    <string name="self_defaults_ok">Keyboard, SMS and phone apps are trusted</string>
+    <string name="self_defaults_ok_detail">They came with the phone or from an app store.</string>
+    <string name="status_shots">Block screenshots of Ghostwall</string>
+    <string name="status_shots_detail">On by default. Ghostwall\'s screens show which sites you visit and which apps you use, so screenshots, screen recording and the recent-apps preview are blocked. Turn off to take a screenshot.</string>
 </resources>

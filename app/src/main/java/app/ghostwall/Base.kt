@@ -73,6 +73,11 @@ class Prefs(ctx: Context) {
         get() = p.getInt("seq", 0)
         set(v) = p.edit().putInt("seq", v).apply()
 
+    /** Off by default: Ghostwall's screens hold sensitive data (lookups, apps, unlock log). */
+    var allowScreenshots: Boolean
+        get() = p.getBoolean("shots", false)
+        set(v) = p.edit().putBoolean("shots", v).apply()
+
     /** Apps cut off from the internet by the Shield (package names). */
     var blockedApps: Set<String>
         get() = p.getStringSet("blockedApps", emptySet())!!.toSet()

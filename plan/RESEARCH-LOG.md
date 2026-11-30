@@ -4,6 +4,14 @@ One growing file for this repo's research and decisions, newest entry on top. Ap
 entry instead of creating a new document per session. Each entry: Trigger (the prompt that
 started it), Did (what was touched), Found / decided (pointing to where the durable record lives).
 
+## 2026-11-30 — "Clone GrapheneOS and make it work on every Android device"
+
+**Trigger:** "graphene os give people privacy in every way i want to give the same like privacy but for every android device And also please clone the graphene os repo i want to make working for every andriod deivce" · "graphene os works only for the pixel mobile not every mobile" · "you have added the vault i told you make the vault like things make secure means app can itself can be hacked"
+
+**Did:** Measured: GrapheneOS is 200 public repos on GitHub (an AOSP-based OS); its FAQ says each device needs its own support code (firmware, kernel, device trees, vendor code) kept updated. This Mac has 44 GB free disk and 24 GB RAM, while an AOSP-based OS build needs hundreds of GB and runs on Linux. Built app self-protection instead (v0.4.0).
+
+**Found / decided:** Not cloned. A port is per-device work and most non-Pixel phones can't relock the bootloader with a custom OS key or get timely firmware updates, so the GrapheneOS security model can't hold there; the name is also a trademark. The any-device path is Ghostwall: app-level protections plus hardened mode (device owner). Details in docs/grapheneos-comparison.md and docs/06.
+
 ## 2026-11-29 — Public release on GitHub
 
 **Trigger:** "push it to github as public repo" · "please make sure you make push and also update everything that needed for such open source repos release, changelong etc like things and secuirty is main things"

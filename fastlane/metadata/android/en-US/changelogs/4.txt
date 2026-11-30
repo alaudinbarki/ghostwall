@@ -1,0 +1,1 @@
+Ghostwall now protects itself: no screenshots of it, hidden from spyware that abuses accessibility, tap-jacking blocked, fake-copy and hooking detection. New warnings when your keyboard, SMS or phone app came from outside an app store.

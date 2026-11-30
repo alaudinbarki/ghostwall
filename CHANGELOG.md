@@ -4,6 +4,14 @@ All notable changes to Ghostwall. Format: [Keep a Changelog](https://keepachange
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-30
+
+### Added
+- **Ghostwall protects itself**: screenshots, screen recording and the recent-apps preview of Ghostwall are blocked by default (switch in Status → privacy); on Android 14+ its screens are hidden from accessibility services that aren't real accessibility tools (spyware sees nothing, TalkBack still works); taps are ignored while another app draws on top (tap-jacking).
+- **Fake-copy detection**: Ghostwall checks its own signing key and warns if it was rebuilt by someone else.
+- **Hooking and debugger detection**: warns when Frida, Xposed, LSPosed, Riru, Zygisk or a debugger is attached to Ghostwall.
+- **Surveillance points**: warns when the keyboard, SMS app or phone app came from outside an app store (they see passwords, login codes and calls).
+
 ## [0.3.0] - 2026-11-29
 
 ### Added
@@ -48,6 +56,7 @@ First public release.
 
 First build (not published): DNS ad/tracker blocker, app risk scanner, device audit, unlock watch, system monitor.
 
-[Unreleased]: https://github.com/alaudinbarki/ghostwall/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/alaudinbarki/ghostwall/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/alaudinbarki/ghostwall/releases/tag/v0.4.0
 [0.3.0]: https://github.com/alaudinbarki/ghostwall/releases/tag/v0.3.0
 [0.2.0]: https://github.com/alaudinbarki/ghostwall/releases/tag/v0.2.0

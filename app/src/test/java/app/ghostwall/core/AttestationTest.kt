@@ -234,3 +234,20 @@ class StalkerwareTest {
         assertEquals(100, a.reasons.first().weight)
     }
 }
+
+class TamperTest {
+    @Test fun findsHookingLibraries() {
+        val clean = sequenceOf("7f0000-7f1000 r-xp 00000000 fe:00 123 /system/lib64/libc.so",
+            "7f2000-7f3000 r--p 00000000 fe:00 124 /data/app/~~x/app.ghostwall/base.apk")
+        assertTrue(Tamper.hooksIn(clean).isEmpty())
+        val hooked = sequenceOf("7f4000-7f5000 r-xp 0 fe:00 9 /data/local/tmp/frida-agent-64.so",
+            "7f6000-7f7000 r-xp 0 fe:00 9 /system/framework/XposedBridge.jar")
+        assertEquals(setOf("frida", "xposed"), Tamper.hooksIn(hooked))
+    }
+
+    @Test fun readsTracerPid() {
+        assertEquals(0, Tamper.tracerPid("Name:\tapp\nState:\tS\nTracerPid:\t0\nUid:\t10193\n"))
+        assertEquals(4242, Tamper.tracerPid("TracerPid:\t4242\n"))
+        assertEquals(0, Tamper.tracerPid("garbage"))
+    }
+}

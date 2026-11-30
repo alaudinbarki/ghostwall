@@ -74,6 +74,12 @@ Test APK: `Ghostwall-0.2.0-test.apk` (2.2 MB, release build signed with the loca
 - Vault verified on the emulator: `VaultDeviceTest` (instrumented, real AndroidKeyStore) passes: create, wrong passphrase rejected, right one decrypts, no plaintext or file name on disk, passphrase change, erase. UI: create flow, add file, lockout message ("Wait 4 seconds") and FLAG_SECURE (screenshots come out black) seen on screen; accessibility now reads only "•••" from passphrase fields (was plain text before the fix). Requires a screen lock (key creation fails without one; the app now says so).
 - Emulator note: after many reboots the old emulator's SystemUI/keyguard crashed and input froze apps; a wiped emulator did not reproduce it. Freezes there were in Android's render thread, not app code.
 
+## Done (2026-11-30): self-protection → v0.4.0
+
+App self-protection and surveillance-point checks (see docs/02). Verified on the emulator: screenshot of Ghostwall is black, UiAutomator can't read the window, `SelfDefenseDeviceTest` and `VaultDeviceTest` pass (the vault test fails without a screen lock, by design).
+
+Decided: not cloning/porting GrapheneOS (see plan/RESEARCH-LOG.md 2026-11-30).
+
 ## Not yet verified
 
 - Vault on real hardware (StrongBox path, large videos), and the full vault UI flow end to end by hand.

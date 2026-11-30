@@ -30,6 +30,7 @@ object DeviceAuditor {
 
     fun run(ctx: Context): List<Check> {
         val out = ArrayList<Check>(16)
+        app.ghostwall.guard.SelfDefense.checks(ctx, out)
         lockScreen(ctx, out)
         patch(ctx, out)
         // Hardware attestation can't be faked by the OS; fall back to getprop only without it.

@@ -40,7 +40,7 @@ class VaultScreen(a: MainActivity) : Screen(a) {
     }
 
     override fun onHide() {
-        a.window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        a.protectWindow() // back to the app-wide screenshot setting
         // Leaving the vault locks it, except for a trip to the file picker we started ourselves.
         if (Vault.stayOpenOnce) Vault.stayOpenOnce = false else Vault.lock()
     }

@@ -73,6 +73,12 @@ Device admin with only `<watch-login/>`, marked `directBootAware`. `onPasswordFa
 - Lockout: after 3 wrong passphrases, 5 s doubling to 1 h (`VaultCrypto.lockoutSeconds`), stored in prefs.
 - UI hardening: FLAG_SECURE while visible; locks on leaving the tab or app (except a file-picker trip it started); passphrase fields use IME_FLAG_NO_PERSONALIZED_LEARNING, no autofill, and a custom accessibility delegate that reports only dots (verified: uiautomator saw "•••…" after the fix, plain text before); `filterTouchesWhenObscured` on the vault root.
 
+## App self-protection (2026-11-30) — `guard/SelfDefense.kt`, `core/Tamper.kt`, `MainActivity.protectWindow`
+
+- Window: FLAG_SECURE unless the user allows screenshots (`Prefs.allowScreenshots`, default false); `decorView.filterTouchesWhenObscured = true`; API 34+ `setAccessibilityDataSensitive(YES)` on the decor view (verified: UiAutomator gets "null root node").
+- Self-checks (top of the device audit): release signing-cert SHA-256 equals the published one (skipped in debug builds); TracerPid / `Debug.isDebuggerConnected`; hooking libraries in `/proc/self/maps` (frida, gadget, xposed, lsposed, edxposed, substrate, riru, zygisk); default keyboard (`Settings.Secure.DEFAULT_INPUT_METHOD`), SMS (`Telephony.Sms.getDefaultSmsPackage`) and dialer (`TelecomManager.defaultDialerPackage`) must be system or from a trusted store.
+- Verified by `SelfDefenseDeviceTest` on the emulator (clean result, no risks).
+
 ## Security and privacy controls
 
 `allowBackup=false`, data-extraction rules exclude everything, network security config = HTTPS only + system CAs only, no exported components except the launcher activity, the VPN service (guarded by `BIND_VPN_SERVICE`) and the admin receiver (guarded by `BIND_DEVICE_ADMIN`). Runtime receiver for package installs is `RECEIVER_NOT_EXPORTED`.

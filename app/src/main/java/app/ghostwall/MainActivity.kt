@@ -64,6 +64,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_main)
+        protectWindow()
         content = findViewById(R.id.content)
         nav = findViewById(R.id.nav)
         val toolbar = findViewById<View>(R.id.toolbar)
@@ -82,6 +83,20 @@ class MainActivity : AppCompatActivity() {
         val tab = intent.getIntExtra(EXTRA_TAB, savedInstanceState?.getInt("tab") ?: TAB_STATUS)
         nav.selectedItemId = TAB_IDS[tab.coerceIn(0, 4)]
         if (current < 0) show(tab.coerceIn(0, 4))
+    }
+
+    /**
+     * Ghostwall protecting itself on screen:
+     * - no screenshots, screen recording or recent-apps preview (unless the user allows them),
+     * - taps are ignored while another app draws on top (tap-jacking can't switch protection off),
+     * - on Android 14+, screen content is hidden from accessibility services that aren't real
+     *   accessibility tools: spyware abusing accessibility sees nothing, TalkBack still works.
+     */
+    fun protectWindow() {
+        if (Prefs(this).allowScreenshots) window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+        else window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+        window.decorView.filterTouchesWhenObscured = true
+        if (Build.VERSION.SDK_INT >= 34) window.decorView.setAccessibilityDataSensitive(View.ACCESSIBILITY_DATA_SENSITIVE_YES)
     }
 
     /** On tablets, keep lines readable: cap content at 760dp and center it. */
