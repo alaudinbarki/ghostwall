@@ -88,10 +88,15 @@ object ShieldStats {
 
 /** The lists Ghostwall can use. Hosts-file lists match exact names; wildcard lists cover subdomains too. */
 enum class ListSource(val key: String, val url: String?, val wildcard: Boolean, val title: Int, val detail: Int) {
+    // Order = order on the Shield screen. Each list is also used by the link checker.
     ADS("stevenblack", "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts", false,
         R.string.list_ads, R.string.list_ads_detail),
     THREATS("threats", "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.mini-onlydomains.txt", true,
         R.string.list_threats, R.string.list_threats_detail),
+    PHISHING("phishing", "https://phishing.army/download/phishing_army_blocklist.txt", false,
+        R.string.list_phishing, R.string.list_phishing_detail),
+    SCAM("scam", "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt", true,
+        R.string.list_scam, R.string.list_scam_detail),
     BYPASS("bypass", "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/doh-vpn-proxy-bypass-onlydomains.txt", true,
         R.string.list_bypass, R.string.list_bypass_detail),
     CUSTOM("custom", null, false, R.string.list_custom, R.string.list_custom_detail),
@@ -124,7 +129,7 @@ object Blocklist {
 
     fun updatedAt(ctx: Context, src: ListSource) = file(ctx, src).lastModified()
 
-    private fun read(ctx: Context, src: ListSource) = HashIndex.readFrom(file(ctx, src)) ?: HashIndex.EMPTY
+    fun read(ctx: Context, src: ListSource) = HashIndex.readFrom(file(ctx, src)) ?: HashIndex.EMPTY
 
     fun load(ctx: Context): DomainMatcher {
         // v0.1 kept a single downloaded list in hosts.bin; it was StevenBlack.

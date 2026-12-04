@@ -1,0 +1,72 @@
+# Brands that phishing pages pretend to be, and the domains each one really owns.
+# Format: keyword|Display name  official.domain  other.domain ...
+# Keep only domains you have confirmed are owned by the brand. Short keywords (3 letters)
+# are only flagged together with bait words (login, verify, parcel...) to avoid false alarms.
+paypal|PayPal paypal.com paypal.me paypalobjects.com
+google|Google google.com google.com.pk google.co.uk google.co.in gmail.com youtube.com youtu.be goo.gl g.co googleusercontent.com gstatic.com googleapis.com android.com
+gmail|Gmail gmail.com google.com
+youtube|YouTube youtube.com youtu.be google.com
+apple|Apple apple.com icloud.com apple.co
+icloud|iCloud icloud.com apple.com
+microsoft|Microsoft microsoft.com live.com outlook.com office.com microsoftonline.com msn.com office365.com onedrive.com sharepoint.com
+outlook|Outlook outlook.com live.com microsoft.com office.com
+onedrive|OneDrive onedrive.com live.com microsoft.com
+facebook|Facebook facebook.com fb.com fb.me facebook.net messenger.com meta.com
+instagram|Instagram instagram.com
+whatsapp|WhatsApp whatsapp.com whatsapp.net wa.me
+telegram|Telegram telegram.org t.me telegram.me
+tiktok|TikTok tiktok.com
+snapchat|Snapchat snapchat.com
+twitter|Twitter / X twitter.com x.com t.co
+linkedin|LinkedIn linkedin.com lnkd.in
+netflix|Netflix netflix.com
+spotify|Spotify spotify.com
+amazon|Amazon amazon.com amazon.co.uk amazon.de amazon.in amazon.ae amazon.sa amazon.ca amazon.com.au amazon.fr amazon.it amazon.es amazon.co.jp amazonaws.com amzn.to a.co
+ebay|eBay ebay.com ebay.co.uk ebay.de
+aliexpress|AliExpress aliexpress.com aliexpress.us alibaba.com
+daraz|Daraz daraz.pk daraz.com daraz.lk daraz.com.bd daraz.com.np
+dhl|DHL dhl.com dhl.de dhl.co.uk
+fedex|FedEx fedex.com
+ups|UPS ups.com
+usps|USPS usps.com
+royalmail|Royal Mail royalmail.com
+binance|Binance binance.com
+coinbase|Coinbase coinbase.com
+metamask|MetaMask metamask.io
+trustwallet|Trust Wallet trustwallet.com
+kraken|Kraken kraken.com
+bybit|Bybit bybit.com
+chase|Chase chase.com
+wellsfargo|Wells Fargo wellsfargo.com
+bankofamerica|Bank of America bankofamerica.com
+citibank|Citibank citibank.com citi.com
+hsbc|HSBC hsbc.com hsbc.co.uk
+barclays|Barclays barclays.co.uk barclays.com
+santander|Santander santander.com santander.co.uk
+natwest|NatWest natwest.com
+revolut|Revolut revolut.com
+venmo|Venmo venmo.com
+stripe|Stripe stripe.com
+mastercard|Mastercard mastercard.com
+americanexpress|American Express americanexpress.com
+jazzcash|JazzCash jazzcash.com.pk
+easypaisa|Easypaisa easypaisa.com.pk
+meezan|Meezan Bank meezanbank.com
+alfalah|Bank Alfalah bankalfalah.com
+nadra|NADRA nadra.gov.pk
+sadapay|SadaPay sadapay.pk
+paytm|Paytm paytm.com
+phonepe|PhonePe phonepe.com
+hdfc|HDFC Bank hdfcbank.com
+icici|ICICI Bank icicibank.com
+steam|Steam steampowered.com steamcommunity.com
+epicgames|Epic Games epicgames.com
+roblox|Roblox roblox.com
+discord|Discord discord.com discord.gg discordapp.com
+dropbox|Dropbox dropbox.com
+docusign|DocuSign docusign.com docusign.net
+adobe|Adobe adobe.com
+wetransfer|WeTransfer wetransfer.com
+github|GitHub github.com
+yahoo|Yahoo yahoo.com
+airbnb|Airbnb airbnb.com

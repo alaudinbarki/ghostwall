@@ -79,6 +79,15 @@ Device admin with only `<watch-login/>`, marked `directBootAware`. `onPasswordFa
 - Self-checks (top of the device audit): release signing-cert SHA-256 equals the published one (skipped in debug builds); TracerPid / `Debug.isDebuggerConnected`; hooking libraries in `/proc/self/maps` (frida, gadget, xposed, lsposed, edxposed, substrate, riru, zygisk); default keyboard (`Settings.Secure.DEFAULT_INPUT_METHOD`), SMS (`Telephony.Sms.getDefaultSmsPackage`) and dialer (`TelecomManager.defaultDialerPackage`) must be system or from a trusted store.
 - Verified by `SelfDefenseDeviceTest` on the emulator (clean result, no risks).
 
+## Link, message and APK checker (2026-12-01) — `core/LinkCheck.kt`, `check/Checker.kt`, `ui/CheckSheet.kt`
+
+- `core/LinkCheck.kt` is pure Kotlin (unit tested in `LinkCheckTest`, 17 tests): `Url.parse` (forgiving; http/https only; IDN → punycode), `PublicSuffixes` (ICANN section of the Public Suffix List, exact/wildcard/exception rules), `Brands` (`assets/brands.txt`, 70 brands with their own domains), `Lists`/`NamedList` (one `DomainMatcher` per Shield list, dangerous lists win), `LinkChecker.checkLink` / `checkMessage` / `extractLinks`.
+- Scoring: findings carry weights (negative = good sign). ≥60 or any dangerous-list hit = DANGEROUS, ≥25 SUSPICIOUS, official brand domain = OFFICIAL, else NO_SIGNS. Message score = scam-wording rules (+15 when wording and a link appear together); verdict = worst of wording and links.
+- `check/Checker.kt`: PSL and brands parsed once per process; the list matchers are built per check and released when the result sheet closes (`Checker.release`). `ApkChecker` copies a shared/picked APK to `cacheDir/check.apk`, hashes it, reads it with `getPackageArchiveInfo` (permissions, services, signers), deletes it, and runs `RiskEngine.assess(facts, fromFile = true)` (skips the "sideloaded" and "no icon" reasons) plus file-only findings: same/different signer as the installed app of that package, unsigned, accessibility service.
+- Entry points: `MainActivity` intent filters for `SEND text/plain`, `SEND application/vnd.android.package-archive` and `PROCESS_TEXT`; handled in `handleCheck` (onCreate and onNewIntent). Input text is capped at 5,000 characters, APKs at 300 MB. The result sheet sets FLAG_SECURE (unless screenshots are allowed) and filterTouchesWhenObscured on its own window.
+- Data: `assets/public_suffix.txt` (MPL 2.0, refreshed by `tools/update-psl.sh`, 6,953 rules on 2026-12-01). New `ListSource.PHISHING` (phishing.army, exact) and `ListSource.SCAM` (HaGeZi fake, wildcard), counted 146,937 and 10,717 domains on 2026-12-01.
+- Measured 2026-12-01 on the emulator (debug build): first check ~5 s (class verification + parsing), later checks <2 s.
+
 ## Security and privacy controls
 
 `allowBackup=false`, data-extraction rules exclude everything, network security config = HTTPS only + system CAs only, no exported components except the launcher activity, the VPN service (guarded by `BIND_VPN_SERVICE`) and the admin receiver (guarded by `BIND_DEVICE_ADMIN`). Runtime receiver for package installs is `RECEIVER_NOT_EXPORTED`.

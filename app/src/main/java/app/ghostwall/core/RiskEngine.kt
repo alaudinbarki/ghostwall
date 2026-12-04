@@ -51,7 +51,8 @@ object RiskEngine {
 
     private const val P = "android.permission."
 
-    fun assess(f: AppFacts): Assessment {
+    /** [fromFile]: an APK not installed yet, so "sideloaded" and "hidden icon" say nothing about it. */
+    fun assess(f: AppFacts, fromFile: Boolean = false): Assessment {
         val r = ArrayList<Reason>(8)
         val internet = (P + "INTERNET") in f.grantedPermissions
         fun has(p: String) = (P + p) in f.grantedPermissions
@@ -71,10 +72,10 @@ object RiskEngine {
 
         if (!f.isSystem) {
             val sideloaded = f.installer == null || f.installer !in TRUSTED_INSTALLERS
-            if (sideloaded) r += Reason(15, "Installed from outside an app store",
+            if (sideloaded && !fromFile) r += Reason(15, "Installed from outside an app store",
                 if (f.installer == null) "No installer recorded (adb or file manager)."
                 else "Installed by ${f.installer}.")
-            if (!f.hasLauncherIcon) r += Reason(10, "No icon in the app drawer",
+            if (!f.hasLauncherIcon && !fromFile) r += Reason(10, "No icon in the app drawer",
                 "Hidden apps are harder to notice. Keyboards and plugins do this too.")
             if ((has("READ_SMS") || has("RECEIVE_SMS")) && internet) r += Reason(20, "Reads SMS and uses the internet",
                 "It could forward your SMS codes to someone else.")

@@ -83,6 +83,27 @@ class MainActivity : AppCompatActivity() {
         val tab = intent.getIntExtra(EXTRA_TAB, savedInstanceState?.getInt("tab") ?: TAB_STATUS)
         nav.selectedItemId = TAB_IDS[tab.coerceIn(0, 4)]
         if (current < 0) show(tab.coerceIn(0, 4))
+        if (savedInstanceState == null) handleCheck(intent)
+    }
+
+    /**
+     * Something shared to Ghostwall ("Share > Ghostwall") or text selected in another app
+     * ("Check with Ghostwall"): check it right away. Nothing is stored.
+     */
+    private fun handleCheck(i: Intent?) {
+        if (i == null) return
+        when (i.action) {
+            Intent.ACTION_PROCESS_TEXT -> i.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString()
+            Intent.ACTION_SEND -> if (i.type == "text/plain") listOfNotNull(i.getStringExtra(Intent.EXTRA_SUBJECT), i.getStringExtra(Intent.EXTRA_TEXT)).joinToString("\n")
+                else null
+            else -> null
+        }?.takeIf { it.isNotBlank() }?.let { goTo(TAB_STATUS); app.ghostwall.ui.CheckSheet.text(this, it); return }
+        if (i.action == Intent.ACTION_SEND) {
+            @Suppress("DEPRECATION")
+            val uri = if (Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+                else i.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri
+            if (uri != null) { goTo(TAB_STATUS); app.ghostwall.ui.CheckSheet.apk(this, uri) }
+        }
     }
 
     /**
@@ -115,6 +136,7 @@ class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         val tab = intent.getIntExtra(EXTRA_TAB, -1)
         if (tab in 0..4) nav.selectedItemId = TAB_IDS[tab]
+        handleCheck(intent)
     }
 
     override fun onSaveInstanceState(out: Bundle) {
@@ -234,9 +256,9 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    fun pickFile(then: (Uri) -> Unit) {
+    fun pickFile(types: Array<String> = arrayOf("text/*", "application/octet-stream", "*/*"), then: (Uri) -> Unit) {
         onFilePicked = then
-        filePicker.launch(arrayOf("text/*", "application/octet-stream", "*/*"))
+        filePicker.launch(types)
     }
 
     fun requestAdmin(i: Intent, then: () -> Unit) { onAdminResult = then; adminRequest.launch(i) }

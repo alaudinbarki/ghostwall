@@ -80,6 +80,12 @@ App self-protection and surveillance-point checks (see docs/02). Verified on the
 
 Decided: not cloning/porting GrapheneOS (see plan/RESEARCH-LOG.md 2026-11-30).
 
+## Done (2026-12-01): link, message and APK checker (unreleased)
+
+Owner: "it blocks things but there is no proper checker for good and bad things, it look like some dummy thing". Built the checker (docs/02) and two new Shield lists. Verified on the emulator: shared scam SMS → DANGEROUS with 4 wording reasons and 3 link reasons; paypal.com via "Check with Ghostwall" → OFFICIAL; the real Ghostwall 0.4.0 APK → "Same developer as your installed Ghostwall"; the same APK re-signed with another key → DON'T INSTALL. 75 unit tests, lint clean.
+
+Not done: Shield log showing which list blocked a domain; good signals in the Apps tab verdicts; real-phone test.
+
 ## Not yet verified
 
 - Vault on real hardware (StrongBox path, large videos), and the full vault UI flow end to end by hand.

@@ -32,10 +32,13 @@ class StatusScreen(a: MainActivity) : Screen(a) {
     private val unlockBox = a.column()
 
     private val hardened = HardenedSection(a)
+    private val check = CheckPanel(a)
 
     init {
         col.addView(a.section(a.getString(R.string.status_section_status)))
         col.addView(readout)
+        col.addView(a.section(a.getString(R.string.status_section_check)))
+        col.addView(check.view)
         col.addView(a.section(a.getString(R.string.status_section_checks)))
         col.addView(checksBox)
         col.addView(a.section(a.getString(R.string.hard_section)))

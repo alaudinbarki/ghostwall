@@ -43,7 +43,8 @@ Out of scope (do not add without an owner decision):
 - iOS (the sandbox forbids app scanning, system RAM and unlock events).
 - Root-only features, killing or quarantining apps, per-app RAM of other apps (blocked since Android 7).
 - Any server, account, sync, analytics, crash reporting or cloud reputation lookup.
-- Bundled malware hash lists (none fabricated; users import real ones).
+- Bundled malware hash lists (none fabricated; users import real ones). Checked 2026-12-01: abuse.ch export URLs now return HTTP 410 (they need an account key), so there is no free keyless source to download on the phone.
+- Sending what the user checks to any online reputation service: link/message/APK checks run only on the phone.
 - OS-level hardening: that is GrapheneOS's job.
 
 ## 6. Constraints

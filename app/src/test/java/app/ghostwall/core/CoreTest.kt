@@ -198,6 +198,16 @@ class RiskEngineTest {
         val a = RiskEngine.assess(facts(setOf("INTERNET", "READ_SMS"), installer = null, system = true))
         assertEquals(0, a.score)
     }
+
+    @Test fun apkFileIsNotBlamedForBeingAFile() {
+        val f = facts(setOf("INTERNET", "READ_SMS"), installer = null, launcher = false)
+        val installed = RiskEngine.assess(f).reasons.map { it.title }
+        val file = RiskEngine.assess(f, fromFile = true).reasons.map { it.title }
+        assertTrue("Installed from outside an app store" in installed)
+        assertFalse("Installed from outside an app store" in file)
+        assertFalse("No icon in the app drawer" in file)
+        assertTrue("Reads SMS and uses the internet" in file)
+    }
 }
 
 class SmallTest {

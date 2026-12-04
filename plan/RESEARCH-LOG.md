@@ -4,6 +4,14 @@ One growing file for this repo's research and decisions, newest entry on top. Ap
 entry instead of creating a new document per session. Each entry: Trigger (the prompt that
 started it), Did (what was touched), Found / decided (pointing to where the durable record lives).
 
+## 2026-12-01 — Real good/bad checker (links, messages, APKs)
+
+**Trigger:** "i want to work on the proper part still many things are not included in app it blocks things but there is no proper checker for good and bad things it look like some dummy thing i need more advance"
+
+**Did:** Audited what the app judged: app permissions only; the malware hash list ships empty; no link/message check; Shield doesn't say why. Checked free feeds with curl: `bazaar.abuse.ch/export/txt/sha256/recent/` and `urlhaus.abuse.ch/downloads/hostfile/` → HTTP 410; `phishing.army` blocklist → 200 (146,937 domains, free for any use per phishing.army/license); HaGeZi `fake-onlydomains` → 200 (10,717). Built `core/LinkCheck.kt` + tests, `check/Checker.kt`, `ui/CheckSheet.kt`, share/select-text entry points, two new list sources, PSL asset.
+
+**Found / decided:** The checker runs fully on the phone (no reputation lookups), which matches the no-server principle. Malware hashes stay user-imported because no keyless source exists. Remaining gaps are listed in docs/06.
+
 ## 2026-11-30 — "Clone GrapheneOS and make it work on every Android device"
 
 **Trigger:** "graphene os give people privacy in every way i want to give the same like privacy but for every android device And also please clone the graphene os repo i want to make working for every andriod deivce" · "graphene os works only for the pixel mobile not every mobile" · "you have added the vault i told you make the vault like things make secure means app can itself can be hacked"

@@ -8,7 +8,8 @@ A free, open-source security app for Android. Fast, small, and it answers to you
 
 **Download:** [latest release](https://github.com/alaudinbarki/ghostwall/releases/latest) (Android 8.0+). Verify the signature before installing: see [SECURITY.md](SECURITY.md#verify-your-download).
 
-- **Shield** blocks ads, trackers, malware, phishing and scam domains for every app with a local DNS filter (built-in list + StevenBlack + HaGeZi threat feed, ~270,000 domains in about 2 MB of memory). Lookups are **encrypted** (DNS-over-TLS to Quad9 or Cloudflare) and never fall back to plain text. It shows **which app looked up which site**, and you can **cut any app off the internet**, Ghostwall's take on GrapheneOS's network permission. Only DNS passes through it; the rest of your traffic is untouched.
+- **Shield** blocks ads, trackers, malware, phishing and scam domains for every app with a local DNS filter (built-in list + StevenBlack + HaGeZi threat and fake-shop feeds + Phishing Army, up to ~430,000 domains). Lookups are **encrypted** (DNS-over-TLS to Quad9 or Cloudflare) and never fall back to plain text. It shows **which app looked up which site**, and you can **cut any app off the internet**, Ghostwall's take on GrapheneOS's network permission. Only DNS passes through it; the rest of your traffic is untouched.
+- **Check a link, message or app**: paste or share any link, SMS, WhatsApp message or APK file (or select text and tap "Check with Ghostwall") and get a verdict with every reason: known phishing and scam sites, look-alike spellings (paypa1.com, Cyrillic letters), brand names hidden in other sites, scam wording (asks for your code, prize, account blocked, delivery fee, "new number"), and APKs that are fake copies of apps you have. Runs on the phone; nothing is sent.
 - **Apps** scans every installed app for what malware actually uses: accessibility control, notification reading, device admin, SMS access, overlays, sideloading. It can also match apps against a malware hash list you import.
 - **Hardware attestation** asks the phone's secure chip, the same way GrapheneOS's Auditor app does, whether the bootloader is locked and the system is genuine, verified against Google's root keys, so malware can't fake the answer.
 - **Access audit** lists which apps can use your camera, microphone, location, contacts, SMS, files and more, and finds apps you haven't opened in weeks that still hold that access.
@@ -104,3 +105,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT
 ## License
 
 GPL-3.0-or-later, see [LICENSE](LICENSE). The JetBrains Mono font is under the SIL Open Font License, see [FONT-LICENSE-OFL.txt](FONT-LICENSE-OFL.txt). Icons are Material Symbols (Apache-2.0).
+
+Bundled data: the Public Suffix List (`app/src/main/assets/public_suffix.txt`) is under the Mozilla Public License 2.0, from publicsuffix.org. Stalkerware indicators are from Echap's stalkerware-indicators (CC BY 4.0). Blocklists are downloaded by each phone from their authors only when the user turns them on.

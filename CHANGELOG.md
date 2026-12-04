@@ -4,6 +4,13 @@ All notable changes to Ghostwall. Format: [Keep a Changelog](https://keepachange
 
 ## [Unreleased]
 
+### Added
+- **Check a link, message or app** (Status tab, Share → Ghostwall, or select text → "Check with Ghostwall"): gives a verdict (Dangerous / Suspicious / Official site / No warning signs) with every reason, good and bad, and what to do next. Checks run on the phone; nothing is sent.
+  - Links: phishing, scam and malware lists; look-alike spellings of 70 brands (paypa1.com, rnicrosoft.com, Cyrillic letters); brand names hidden in other sites (paypal.com.secure-login.xyz, jazzcash-reward.com); raw IP addresses, `@` tricks, short links, .apk downloads, cheap domain endings, bait words. Knows which part of an address is the real site (Public Suffix List).
+  - Messages: asks for a code/PIN, remote-control apps (AnyDesk...), prizes, account-blocked threats, KYC updates, delivery fees, easy-money and job scams, "new number" family scams, BISP/subsidy scams, gift-card or wallet payments, urgency. Real bank messages that say "never share this code" are not flagged.
+  - APK files: permissions it will ask for, signer, stalkerware indicators, imported malware hashes, and whether it is a fake copy of an app you have (same name, different signing key).
+- Two new Shield lists: phishing sites (Phishing Army, ~147,000) and fake shops/scams (HaGeZi, ~11,000).
+
 ## [0.4.0] - 2026-11-30
 
 ### Added
