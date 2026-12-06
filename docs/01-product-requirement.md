@@ -52,3 +52,11 @@ Out of scope (do not add without an owner decision):
 - Freedom first (owner, 2026-11-26): no data leaves the phone except DNS forwarding while Shield is on and list downloads the user starts.
 - Native Kotlin, AndroidX Core + Material only (owner chose "Android only, Kotlin").
 - Terminal/hacker look (owner choice). Name Ghostwall (owner choice).
+
+## Business model direction — Service-as-a-Software (owner rule, 2026-12-04)
+
+Owner direction, not a description of the current code: this product is to be sold as micro
+**Service-as-a-Software**, not classic SaaS. The buyer gets a finished result (a report, a fix, a
+delivered file or message) priced per job, instead of a tool or dashboard they must learn and run
+themselves on a monthly seat. Any new scope should be written as "we do X for you, you get Y".
+Full rule: `~/.claude/owner-rules.md` §5.
